@@ -29,6 +29,7 @@ internal class TransactionMapper : IInfrastructureMapper<Transaction, Transactio
 		{
 			category = new TransactionCategory((Guid)model.CategoryId)
 			{
+				IconKey = model.CategoryIconKey,
 				Name = model.CategoryName
 			};
 		}
@@ -94,6 +95,7 @@ internal class TransactionMapper : IInfrastructureMapper<Transaction, Transactio
 			GeoTagLongitude = entity.GeoTag?.Longitude,
 			CategoryId = entity.Category?.Id,
 			CategoryName = entity.Category?.Name,
+			CategoryIconKey = entity.Category?.IconKey,
 			Interval = (short?)(entity.RecurringTransactionInfo?.Interval),
 			LastMaturityDate = entity.RecurringTransactionInfo?.LastMaturityDate
 		};

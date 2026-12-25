@@ -10,6 +10,7 @@ using Profitocracy.Mobile.Models.Categories;
 using Profitocracy.Mobile.Models.Transactions;
 using Profitocracy.Mobile.Resources.Strings;
 using Profitocracy.Mobile.Utils;
+using Profitocracy.Mobile.Views.Shared.Controls;
 using System.Collections.ObjectModel;
 using System.Globalization;
 
@@ -467,6 +468,7 @@ public class EditTransactionPageViewModel : BaseNotifyObject
             {
                 Category = category,
                 Name = category == NoneCategory ? AppResources.NewTransaction_NoCategory : category.Name,
+                IconData = category == NoneCategory ? Icons.Receipt : CategoryIcon.Resolve(category.IconKey).Data,
                 IsSelected = category == (Category ?? NoneCategory),
             });
         }
@@ -678,6 +680,7 @@ public class EditTransactionPageViewModel : BaseNotifyObject
             category = new TransactionCategory((Guid)Category.Id)
             {
                 Name = Category.Name,
+                IconKey = Category.IconKey,
             };
         }
 

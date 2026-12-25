@@ -9,6 +9,7 @@ using Profitocracy.Mobile.Models.Categories;
 using Profitocracy.Mobile.Resources.Strings;
 using Profitocracy.Mobile.Utils;
 using Profitocracy.Mobile.Views.Overview.Controls;
+using Profitocracy.Mobile.Views.Shared.Controls;
 using System.Collections.ObjectModel;
 using System.Globalization;
 
@@ -482,6 +483,7 @@ public class OverviewPageViewModel : BaseNotifyObject
         var rows = categories
             .Select(c => (
                 c.Name,
+                c.IconKey,
                 Actual: transactions
                     .Where(t => t.Type == TransactionType.Expense && t.Category?.Id == c.Id)
                     .Sum(t => t.Amount),
@@ -501,6 +503,7 @@ public class OverviewPageViewModel : BaseNotifyObject
             Limits.Add(new CategoryLimitModel
             {
                 Name = row.Name,
+                IconData = CategoryIcon.Resolve(row.IconKey).Data,
                 Actual = NumberUtils.FormatMoney(row.Actual, symbol),
                 Limit = row.Limit is null
                     ? AppResources.Insights_NoLimitLower

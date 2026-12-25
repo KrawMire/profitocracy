@@ -6,7 +6,8 @@ public class CategoryFactory
         Guid? id,
         Guid profileId,
         string name,
-        decimal? plannedAmount)
+        decimal? plannedAmount,
+        string? iconKey = null)
     {
         id ??= Guid.NewGuid();
 
@@ -14,6 +15,7 @@ public class CategoryFactory
         {
             ProfileId = profileId,
             Name = name,
+            IconKey = iconKey,
             PlannedAmount = plannedAmount
         };
     }

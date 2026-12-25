@@ -51,6 +51,7 @@ public static class MauiProgram
                 handlers.AddHandler<Shell, Platforms.iOS.Renderers.AppShellRenderer>();
 #elif ANDROID
                 handlers.AddHandler<Shell, Platforms.Android.Renderers.AppShellRenderer>();
+                Platforms.Android.MaterialPickers.Configure();
 #endif
             })
             .ConfigureEntries()

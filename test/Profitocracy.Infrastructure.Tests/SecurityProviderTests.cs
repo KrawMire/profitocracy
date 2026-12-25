@@ -35,6 +35,16 @@ public class SecurityProviderTests
     }
 
     [Fact]
+    public void ValidatePassword_WithPreviouslyStoredHash_ReturnsTrue()
+    {
+        // Existing password hashes on users' devices must still validate.
+        // This fixture uses PBKDF2-SHA256 with 1000 iterations.
+        const string storedHash = "AAECAwQFBgcICQoLDA0ODw==:9io9fLjOuxhNY9aV5pU+4/CK4OMOjJ8TKJXkqz7EL/0=";
+
+        Assert.True(_securityProvider.ValidatePassword("Pässword-1", storedHash));
+    }
+
+    [Fact]
     public void HashPassword_ReturnsValidFormat()
     {
         var password = "TestPassword123";

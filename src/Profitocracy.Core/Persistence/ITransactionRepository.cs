@@ -61,12 +61,13 @@ public interface ITransactionRepository
     Task<Guid> ClearWithCategory(Guid categoryId);
 
     /// <summary>
-    /// Updates the name of a specified category for all transactions.
+    /// Updates the category name and icon for all matching transactions.
     /// </summary>
     /// <param name="categoryId">The unique identifier of the category to be updated.</param>
     /// <param name="newName">The new name of category.</param>
+    /// <param name="iconKey">The selected icon, or null for the default.</param>
     /// <returns>The unique identifier of the updated category.</returns>
-    Task<Guid> ChangeCategoryName(Guid categoryId, string newName);
+    Task<Guid> UpdateCategoryDetails(Guid categoryId, string newName, string? iconKey);
 
     /// <summary>
     /// Delete transaction by its ID

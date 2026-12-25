@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Kategorija</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Ikonica kategorije</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Naziv kategorije</value>
   </data>

@@ -9,7 +9,7 @@
              x:Class="Profitocracy.Mobile.Views.Settings.Pages.NotificationsSettingsPage"
              x:DataType="viewmodel:NotificationsSettingsPageViewModel"
              BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}"
-             Title="{x:Static resx:AppResources.Pages_Authentication}"
+             Title="{x:Static resx:AppResources.Settings_Notifications}"
              Loaded="NotificationsSettingsPage_OnLoaded"
              HideSoftInputOnTapped="True">
     <Grid RowDefinitions="*,auto">

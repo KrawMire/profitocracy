@@ -105,6 +105,7 @@ internal class TransactionRepository : ITransactionRepository
         {
             transaction.CategoryId = null;
             transaction.CategoryName = null;
+            transaction.CategoryIconKey = null;
         }
 
         await _dbConnection.Database.UpdateAllAsync(transactionsToUpdate);
@@ -112,7 +113,7 @@ internal class TransactionRepository : ITransactionRepository
         return categoryId;
     }
 
-    public async Task<Guid> ChangeCategoryName(Guid categoryId, string newName)
+    public async Task<Guid> UpdateCategoryDetails(Guid categoryId, string newName, string? iconKey)
     {
         await _dbConnection.Init();
 
@@ -124,6 +125,7 @@ internal class TransactionRepository : ITransactionRepository
         foreach (var transaction in transactionsToUpdate)
         {
             transaction.CategoryName = newName;
+            transaction.CategoryIconKey = iconKey;
         }
 
         await _dbConnection.Database.UpdateAllAsync(transactionsToUpdate);

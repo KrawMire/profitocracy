@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Kategorie</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Kategoriesymbol</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Kategorie Name</value>
   </data>

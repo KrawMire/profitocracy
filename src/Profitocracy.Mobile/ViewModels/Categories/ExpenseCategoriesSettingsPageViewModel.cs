@@ -1,3 +1,4 @@
+using Profitocracy.Mobile.Views.Shared.Controls;
 using Profitocracy.Core.Domain.Abstractions.Services;
 using Profitocracy.Core.Persistence;
 using Profitocracy.Mobile.Abstractions;
@@ -85,6 +86,7 @@ public class ExpenseCategoriesSettingsPageViewModel : BaseNotifyObject
             {
                 Id = category.Id,
                 Name = category.Name,
+                IconData = CategoryIcon.Resolve(category.IconKey).Data,
                 HasLimit = limit is not null,
                 IsOver = isOver,
                 Limit = limit is null
