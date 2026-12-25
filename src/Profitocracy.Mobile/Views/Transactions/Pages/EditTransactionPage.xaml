@@ -248,6 +248,7 @@
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="categories:CategoryChipModel">
                                 <controls:ChipView Text="{Binding Name}"
+                                                   IconData="{Binding IconData}"
                                                    IsSelected="{Binding IsSelected}"
                                                    Tapped="CategoryChip_OnTapped"/>
                             </DataTemplate>

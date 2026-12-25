@@ -8,6 +8,7 @@ public class CategoryModel
     public Guid? Id { get; set; }
     public required Guid ProfileId { get; set; }
     public required string Name { get; set; }
+    public string? IconKey { get; init; }
     public decimal? PlannedAmount { get; set; }
 
     public string? DisplayPlannedAmount { get; set; }
@@ -23,6 +24,7 @@ public class CategoryModel
             Id = category.Id,
             ProfileId = category.ProfileId,
             Name = category.Name,
+            IconKey = category.IconKey,
             PlannedAmount = category.PlannedAmount,
             DisplayPlannedAmount = displayPlannedAmount
         };

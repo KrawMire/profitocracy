@@ -10,4 +10,5 @@ public class ProfileCategoryModel
 
     public decimal ActualAmount { get; set; }
     public decimal? PlannedAmount { get; set; }
+    public string? IconKey { get; set; }
 }

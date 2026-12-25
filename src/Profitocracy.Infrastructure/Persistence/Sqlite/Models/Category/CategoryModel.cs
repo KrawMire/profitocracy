@@ -14,4 +14,5 @@ public class CategoryModel
 #pragma warning restore CS8618
 
     public decimal? PlannedAmount { get; set; }
+    public string? IconKey { get; set; }
 }

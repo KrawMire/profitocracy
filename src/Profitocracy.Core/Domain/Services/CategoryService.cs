@@ -25,7 +25,7 @@ internal class CategoryService : ICategoryService
 
     public async Task<Guid> UpdateCategory(Category category)
     {
-        await _transactionRepository.ChangeCategoryName(category.Id, category.Name);
+        await _transactionRepository.UpdateCategoryDetails(category.Id, category.Name, category.IconKey);
         var updatedCategory = await _categoryRepository.Update(category);
 
         return updatedCategory.Id;

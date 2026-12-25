@@ -50,12 +50,13 @@ public class ProfileBuilder(Guid? profileId = null)
         return this;
     }
 
-    public ProfileBuilder AddCategoryExpense(Guid id, string name, decimal? plannedAmount = null)
+    public ProfileBuilder AddCategoryExpense(Guid id, string name, decimal? plannedAmount = null, string? iconKey = null)
     {
         _categories.Add(new ProfileCategory(id)
         {
             Name = name,
             ActualAmount = 0,
+            IconKey = iconKey,
             PlannedAmount = plannedAmount
         });
         return this;

@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Категория</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Значок категории</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Название категории</value>
   </data>

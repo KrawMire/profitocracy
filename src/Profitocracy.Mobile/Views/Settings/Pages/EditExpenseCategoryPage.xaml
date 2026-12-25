@@ -10,6 +10,7 @@
                               x:Class="Profitocracy.Mobile.Views.Settings.Pages.EditExpenseCategoryPage"
                               x:DataType="viewmodel:EditExpenseCategoryPageViewModel"
                               Padding="16"
+                              SafeAreaEdges="All"
                               Shell.PresentationMode="ModalAnimated"
                               ios:Page.ModalPresentationStyle="PageSheet"
                               Loaded="EditExpenseCategoryPage_OnLoaded"
@@ -28,6 +29,41 @@
                                Text="{Binding Name, Mode=TwoWay}"/>
                     </StackLayout>
                 
+                    <Label Margin="0,16,0,8" Text="{x:Static resx:AppResources.AddCategory_Icon}"/>
+                    <FlexLayout Wrap="Wrap"
+                                RadioButtonGroup.GroupName="CategoryIcons"
+                                RadioButtonGroup.SelectedValue="{Binding IconKey, Mode=TwoWay}"
+                                BindableLayout.ItemsSource="{x:Static controls:CategoryIcon.Choices}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="controls:CategoryIcon">
+                                <RadioButton Value="{Binding Key}" Content="{Binding Data}" FlexLayout.Basis="20%"
+                                             HeightRequest="56" SemanticProperties.Description="{Binding Key}">
+                                    <RadioButton.ControlTemplate>
+                                        <ControlTemplate>
+                                            <Border Style="{StaticResource IconTile}" WidthRequest="48" HeightRequest="48"
+                                                    HorizontalOptions="Center" VerticalOptions="Center">
+                                                <VisualStateManager.VisualStateGroups>
+                                                    <VisualStateGroup x:Name="CheckedStates">
+                                                        <VisualState x:Name="Checked">
+                                                            <VisualState.Setters>
+                                                                <Setter Property="Stroke" Value="{StaticResource SecondaryGreen}"/>
+                                                                <Setter Property="StrokeThickness" Value="3"/>
+                                                            </VisualState.Setters>
+                                                        </VisualState>
+                                                        <VisualState x:Name="Unchecked"/>
+                                                    </VisualStateGroup>
+                                                </VisualStateManager.VisualStateGroups>
+                                                <controls:IconView Data="{TemplateBinding Content}" Size="24"
+                                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                                   Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </RadioButton.ControlTemplate>
+                                </RadioButton>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+
                     <FlexLayout Margin="0,16,0,0"
                                 JustifyContent="SpaceBetween">
                         <Label Text="{x:Static resx:AppResources.AddCategory_SpecifyPlannedAmount}" 
@@ -48,7 +84,7 @@
             
             <!-- Kept clear of the bottom edge and the system navigation bar -->
             <Button Grid.Row="2"
-                    Margin="0,0,0,32"
+                    Margin="0,8,0,0"
                     Text="{x:Static resx:AppResources.AddCategory_SaveCategory}"
                     x:Name="AddCategoryButton"
                     VerticalOptions="End"

@@ -13,7 +13,8 @@ internal class CategoryMapper : IInfrastructureMapper<Category, CategoryModel>
             model.Id,
             model.ProfileId,
             model.Name,
-            model.PlannedAmount);
+            model.PlannedAmount,
+            model.IconKey);
     }
 
     public CategoryModel MapToModel(Category entity)
@@ -23,6 +24,7 @@ internal class CategoryMapper : IInfrastructureMapper<Category, CategoryModel>
             Id = entity.Id,
             Name = entity.Name,
             ProfileId = entity.ProfileId,
+            IconKey = entity.IconKey,
             PlannedAmount = entity.PlannedAmount
         };
     }

@@ -18,15 +18,23 @@
                 <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource Chartreuse}}"/>
             </DataTrigger>
         </Border.Triggers>
-        <Label Style="{StaticResource ChipText}"
-               Text="{Binding Text}">
-            <Label.Triggers>
-                <DataTrigger TargetType="Label"
-                             Binding="{Binding IsSelected}"
-                             Value="True">
-                    <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"/>
-                </DataTrigger>
-            </Label.Triggers>
-        </Label>
+        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+            <controls:IconView Data="{Binding IconData}" Size="24" Scale="0.75" Margin="-3,0" VerticalOptions="Center"
+                               Color="{Binding TextColor, Source={x:Reference Caption}, x:DataType=Label}">
+                <controls:IconView.Triggers>
+                    <DataTrigger TargetType="controls:IconView" Binding="{Binding IconData}" Value="">
+                        <Setter Property="IsVisible" Value="False"/>
+                    </DataTrigger>
+                </controls:IconView.Triggers>
+            </controls:IconView>
+            <Label x:Name="Caption" Style="{StaticResource ChipText}" VerticalOptions="Center"
+                   Text="{Binding Text}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Ink}}"/>
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </HorizontalStackLayout>
     </Border>
 </ContentView>

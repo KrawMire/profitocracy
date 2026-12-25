@@ -325,9 +325,14 @@
                         <DataTemplate x:DataType="categories:CategoryLimitModel">
                             <VerticalStackLayout>
                                 <controls:ListDivider/>
-                                <VerticalStackLayout Padding="16,14"
-                                                     Spacing="8">
-                                    <Grid ColumnDefinitions="*,auto"
+                                <Grid Padding="16,14" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto"
+                                      ColumnSpacing="12" RowSpacing="8">
+                                    <Border Grid.RowSpan="2" Style="{StaticResource IconTile}">
+                                        <controls:IconView Data="{Binding IconData}" Size="24"
+                                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                                           Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}"/>
+                                    </Border>
+                                    <Grid Grid.Column="1" ColumnDefinitions="*,auto"
                                           ColumnSpacing="8">
                                         <Label Grid.Column="0"
                                                Style="{StaticResource TextBodyStrong}"
@@ -353,7 +358,7 @@
                                                    Text="{Binding Limit}"/>
                                         </HorizontalStackLayout>
                                     </Grid>
-                                    <controls:MeterView Progress="{Binding Progress}"
+                                    <controls:MeterView Grid.Row="1" Grid.Column="1" Progress="{Binding Progress}"
                                                         Mark="{Binding Mark}"
                                                         FillColor="{AppThemeBinding Light={StaticResource MainColor}, Dark={StaticResource DarkMainColor}}"
                                                         TrackColor="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource DarkLine}}"
@@ -367,7 +372,7 @@
                                             </DataTrigger>
                                         </controls:MeterView.Triggers>
                                     </controls:MeterView>
-                                </VerticalStackLayout>
+                                </Grid>
                             </VerticalStackLayout>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
