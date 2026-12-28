@@ -151,7 +151,7 @@ public class TransactionModel
             ? Icons.Coins
             : Category is null
                 ? Icons.Receipt
-                : Icons.Tag;
+                : CategoryIcon.Resolve(Category.IconKey).Data;
 
     public RecurringTransactionIntervalModel? Interval { get; set; }
 
@@ -168,6 +168,7 @@ public class TransactionModel
             {
                 CategoryId = transaction.Category.Id,
                 Name = transaction.Category.Name,
+                IconKey = transaction.Category.IconKey,
             };
         }
 

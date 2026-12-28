@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Catégorie</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Icône de catégorie</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Nom de la catégorie</value>
   </data>
@@ -793,7 +796,22 @@
       <value>OK</value>
   </data>
   <data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
-      <value>Le code doit comporter seulement 4 chiffres</value>
+      <value>Saisissez 4 ou 6 chiffres</value>
+  </data>
+  <data name="AuthSettings_Next" xml:space="preserve">
+      <value>Suivant</value>
+  </data>
+  <data name="AuthSettings_CreatePin" xml:space="preserve">
+      <value>Créer un PIN</value>
+  </data>
+  <data name="AuthSettings_ChangePin" xml:space="preserve">
+      <value>Modifier le PIN</value>
+  </data>
+  <data name="AuthSettings_ConfirmPin" xml:space="preserve">
+      <value>Confirmer le PIN</value>
+  </data>
+  <data name="AuthSettings_PinMismatch" xml:space="preserve">
+      <value>Les codes PIN ne correspondent pas</value>
   </data>
   <data name="AuthSettings_PassCode" xml:space="preserve">
       <value>Code</value>
@@ -817,7 +835,7 @@
       <value>Utilisons la biométrie pour vous authentifier</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Échec de l'authentification</value>
+      <value>Utiliser le PIN</value>
   </data>
   <data name="Auth_Biometric_Subtitle" xml:space="preserve">
       <value>Utiliser la biométrie pour l'authentification</value>

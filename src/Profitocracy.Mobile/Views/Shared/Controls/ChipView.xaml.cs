@@ -14,6 +14,15 @@ public partial class ChipView : ContentView
     public static readonly BindableProperty TextProperty = BindableProperty.Create(
         nameof(Text), typeof(string), typeof(ChipView), string.Empty);
 
+    public static readonly BindableProperty IconDataProperty = BindableProperty.Create(
+        nameof(IconData), typeof(string), typeof(ChipView), string.Empty);
+
+    public string IconData
+    {
+        get => (string)GetValue(IconDataProperty);
+        set => SetValue(IconDataProperty, value);
+    }
+
     public static readonly BindableProperty IsSelectedProperty = BindableProperty.Create(
         nameof(IsSelected), typeof(bool), typeof(ChipView), false);
 

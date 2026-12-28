@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pickerPrimary">#0E4A33</color>
+    <color name="pickerOnPrimary">#FFFFFF</color>
+    <color name="pickerTint">#BFD8C9</color>
+    <color name="pickerSurface">#FBFCF8</color>
+    <color name="pickerLine">#E4E8DD</color>
+    <color name="pickerInk">#10241B</color>
+    <color name="pickerInkSoft">#5A6B61</color>
+</resources>

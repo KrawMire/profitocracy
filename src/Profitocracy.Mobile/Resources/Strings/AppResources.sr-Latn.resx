@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Kategorija</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Ikonica kategorije</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Naziv kategorije</value>
   </data>
@@ -793,7 +796,22 @@
       <value>Autentifikacija nije uspela</value>
   </data>
   <data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
-      <value>Šifra treba da sadrži samo 4 cifre</value>
+      <value>Unesite 4 ili 6 cifara</value>
+  </data>
+  <data name="AuthSettings_Next" xml:space="preserve">
+      <value>Dalje</value>
+  </data>
+  <data name="AuthSettings_CreatePin" xml:space="preserve">
+      <value>Kreirajte PIN</value>
+  </data>
+  <data name="AuthSettings_ChangePin" xml:space="preserve">
+      <value>Promenite PIN</value>
+  </data>
+  <data name="AuthSettings_ConfirmPin" xml:space="preserve">
+      <value>Ponovite PIN</value>
+  </data>
+  <data name="AuthSettings_PinMismatch" xml:space="preserve">
+      <value>PIN kodovi se ne podudaraju</value>
   </data>
   <data name="AuthSettings_PassCode" xml:space="preserve">
       <value>Šifra</value>
@@ -817,7 +835,7 @@
       <value>Hajde da koristimo biometriju da vas autentifikujemo</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Autentifikacija nije uspela</value>
+      <value>Unesite PIN</value>
   </data>
   <data name="Auth_Biometric_Subtitle" xml:space="preserve">
       <value>Korišćenje biometrije za autentifikaciju</value>

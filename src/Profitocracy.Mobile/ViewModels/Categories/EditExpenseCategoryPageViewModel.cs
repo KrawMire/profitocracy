@@ -1,3 +1,4 @@
+using Profitocracy.Mobile.Views.Shared.Controls;
 using Profitocracy.Core.Domain.Abstractions.Services;
 using Profitocracy.Core.Domain.Model.Categories;
 using Profitocracy.Core.Domain.Model.Categories.Factories;
@@ -12,6 +13,14 @@ public class EditExpenseCategoryPageViewModel : BaseNotifyObject
 {
     private Guid? _categoryId;
     private string _categoryName = string.Empty;
+    private string _iconKey = nameof(Icons.Tag);
+
+    public string IconKey
+    {
+        get => _iconKey;
+        set => SetProperty(ref _iconKey, value);
+    }
+
     private bool _isPlannedAmountPresent;
     private string? _plannedAmountStr;
 
@@ -83,6 +92,7 @@ public class EditExpenseCategoryPageViewModel : BaseNotifyObject
         }
 
         Name = category.Name;
+        IconKey = CategoryIcon.Resolve(category.IconKey).Key;
         IsPlannedAmountPresent = category.PlannedAmount is not null;
         PlannedAmount = category.PlannedAmount?.ToString() ?? string.Empty;
     }
@@ -131,6 +141,7 @@ public class EditExpenseCategoryPageViewModel : BaseNotifyObject
             categoryId,
             (Guid)profileId,
             _categoryName,
-            plannedAmount);
+            plannedAmount,
+            IconKey);
     }
 }

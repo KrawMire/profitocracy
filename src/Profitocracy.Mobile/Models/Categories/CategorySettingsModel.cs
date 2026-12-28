@@ -7,6 +7,7 @@ public class CategorySettingsModel
 {
     public required Guid Id { get; init; }
     public required string Name { get; init; }
+    public required string IconData { get; init; }
 
     /// <summary>
     /// Monthly limit, e.g. "€1,000", or "No limit".

@@ -237,7 +237,7 @@ public class TransactionsFiltersPageViewModel : BaseNotifyObject
         SelectedSpendingTypeIndex = other.SelectedSpendingTypeIndex;
         SelectedCategory = other.SelectedCategory;
         Description = other.Description;
-        DisplayAmount = other.Amount.ToString(CultureInfo.InvariantCulture);
+        DisplayAmount = other.Amount.ToString(CultureInfo.CurrentCulture);
         SelectedInterval = other.SelectedInterval;
     }
 

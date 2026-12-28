@@ -85,6 +85,7 @@ internal class CalculationService : ICalculationService
             {
                 Name = c.Name,
                 ActualAmount = 0,
+                IconKey = c.IconKey,
                 PlannedAmount = c.PlannedAmount
             });
 

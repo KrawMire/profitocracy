@@ -117,11 +117,12 @@
                                                       BackgroundColor="Transparent"
                                                       VerticalOptions="Center"
                                                       HorizontalTextAlignment="End"
+                                                      StyleClass="UnsignedAmount"
                                                       Keyboard="Numeric"
                                                       FontFamily="SansBold"
                                                       FontSize="36"
                                                       CharacterSpacing="-0.72"
-                                                      Placeholder="0.00"
+                                                      Placeholder="{Binding AmountPlaceholder}"
                                                       MinimumHeightRequest="44"
                                                       SemanticProperties.Description="{x:Static resx:AppResources.NewTransaction_Amount}"
                                                       Text="{Binding EditedAmount, Mode=TwoWay}"/>
@@ -248,6 +249,7 @@
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="categories:CategoryChipModel">
                                 <controls:ChipView Text="{Binding Name}"
+                                                   IconData="{Binding IconData}"
                                                    IsSelected="{Binding IsSelected}"
                                                    Tapped="CategoryChip_OnTapped"/>
                             </DataTemplate>
@@ -344,6 +346,8 @@
                 Margin="16,12,16,16"
                 Style="{StaticResource AccentButton}"
                 Text="{Binding SaveText}"
+                Pressed="ButtonAboveKeyboard_OnPressed"
+                Released="ButtonAboveKeyboard_OnReleased"
                 Clicked="EditTransactionButton_OnClicked"/>
     </Grid>
 </abstractions:BaseContentPage>

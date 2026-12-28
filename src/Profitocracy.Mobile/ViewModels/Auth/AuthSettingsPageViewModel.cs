@@ -3,17 +3,14 @@ using Profitocracy.Core.Integrations;
 using Profitocracy.Core.Persistence;
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Resources.Strings;
-using System.Text.RegularExpressions;
 
 namespace Profitocracy.Mobile.ViewModels.Auth;
 
 public class AuthSettingsPageViewModel : BaseNotifyObject
 {
-    private const string RegexString = @"^\d{4}$";
-
     private bool _isEnabled;
     private bool _isBiometricEnabled;
-    private string _code = string.Empty;
+    private string? _pinHash;
 
     private readonly ISettingsRepository _settingsRepository;
     private readonly ISecurityProvider _securityProvider;
@@ -41,10 +38,15 @@ public class AuthSettingsPageViewModel : BaseNotifyObject
         set => SetProperty(ref _isBiometricEnabled, value);
     }
 
-    public string Code
+    internal void SetPin(string pin)
     {
-        get => _code;
-        set => SetProperty(ref _code, value);
+        if (pin.Length is not (4 or 6) || !pin.All(char.IsAsciiDigit))
+            throw new ArgumentException(AppResources.AuthSettings_Error_PassCodeFormat);
+
+        var hash = _securityProvider.HashPassword(pin);
+        // Older versions read four-digit PIN hashes without a length prefix.
+        _pinHash = pin.Length == 4 ? hash : $"{pin.Length}:{hash}";
+        IsEnabled = true;
     }
 
     public async Task Initialize()
@@ -56,6 +58,7 @@ public class AuthSettingsPageViewModel : BaseNotifyObject
             throw new Exception(AppResources.CommonError_GetSettings);
         }
 
+        _pinHash = settings.Authentication.PasswordHash;
         IsEnabled = settings.Authentication.IsAuthenticationEnabled;
         IsBiometricEnabled = settings.Authentication.IsBiometricAuthEnabled;
     }
@@ -71,17 +74,10 @@ public class AuthSettingsPageViewModel : BaseNotifyObject
 
         if (IsEnabled)
         {
-            var regex = new Regex(RegexString);
-            var codeValid = regex.IsMatch(Code);
+            if (string.IsNullOrEmpty(_pinHash))
+                throw new InvalidOperationException(AppResources.AuthSettings_Error_PassCodeFormat);
 
-            if (!codeValid)
-            {
-                throw new Exception(AppResources.AuthSettings_Error_PassCodeFormat);
-            }
-
-            settings.EnableAuthentication(
-                IsBiometricEnabled,
-                _securityProvider.HashPassword(Code));
+            settings.EnableAuthentication(IsBiometricEnabled, _pinHash);
         }
         else
         {

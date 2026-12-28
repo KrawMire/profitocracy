@@ -26,4 +26,9 @@ public abstract class BaseContentPage : ContentPage
                 AppResources.ErrorAlert_Ok);
         }
     }
+
+    // On iOS, dismissing the keyboard on press can move the button and cancel the click.
+    protected void ButtonAboveKeyboard_OnPressed(object? sender, EventArgs e) => HideSoftInputOnTapped = false;
+
+    protected void ButtonAboveKeyboard_OnReleased(object? sender, EventArgs e) => HideSoftInputOnTapped = true;
 }

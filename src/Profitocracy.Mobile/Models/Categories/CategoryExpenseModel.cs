@@ -1,6 +1,7 @@
 using Profitocracy.Core.Domain.Model.Profiles.Entities;
 using Profitocracy.Mobile.Resources.Strings;
 using Profitocracy.Mobile.Utils;
+using Profitocracy.Mobile.Views.Shared.Controls;
 
 namespace Profitocracy.Mobile.Models.Categories;
 
@@ -11,6 +12,7 @@ public class CategoryExpenseModel
 {
     public required Guid Id { get; init; }
     public required string Name { get; init; }
+    public required string IconData { get; init; }
     public required decimal ActualAmount { get; init; }
     public decimal? PlannedAmount { get; init; }
 
@@ -45,6 +47,7 @@ public class CategoryExpenseModel
             {
                 Id = category.Id,
                 Name = category.Name,
+                IconData = CategoryIcon.Resolve(category.IconKey).Data,
                 ActualAmount = actual,
                 Value = AppResources.Common_NoLimit,
                 Detail = string.Format(AppResources.Home_CategorySpent, NumberUtils.FormatMoney(actual, currencySymbol)),
@@ -58,6 +61,7 @@ public class CategoryExpenseModel
         {
             Id = category.Id,
             Name = category.Name,
+            IconData = CategoryIcon.Resolve(category.IconKey).Data,
             ActualAmount = actual,
             PlannedAmount = planned,
             Value = NumberUtils.FormatMoney(Math.Abs(planned.Value - actual), currencySymbol),
