@@ -15,6 +15,17 @@ public partial class EditTransactionPage : BaseContentPage
 
 		BindingContext = _viewModel = viewModel;
 		IntervalPicker.ItemsSource = _viewModel.AvailableIntervals;
+#if ANDROID
+        AmountEntry.HandlerChanged += (_, _) =>
+        {
+            if (AmountEntry.Handler?.PlatformView is Android.Widget.EditText field)
+            {
+                // Accept both decimal separators while keeping the numeric keyboard.
+                field.KeyListener = Android.Text.Method.DigitsKeyListener.GetInstance("0123456789.,");
+                field.SetRawInputType(Android.Text.InputTypes.ClassNumber | Android.Text.InputTypes.NumberFlagDecimal);
+            }
+        };
+#endif
     }
 
     /// <summary>

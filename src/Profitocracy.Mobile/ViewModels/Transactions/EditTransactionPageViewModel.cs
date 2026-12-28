@@ -337,6 +337,8 @@ public class EditTransactionPageViewModel : BaseNotifyObject
         }
     }
 
+    public string AmountPlaceholder => 0m.ToString("0.00", CultureInfo.CurrentCulture);
+
     /// <summary>
     /// Code of the currency the field is typed in, e.g. "USD".
     /// </summary>

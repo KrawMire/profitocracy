@@ -121,7 +121,7 @@
                                                       FontFamily="SansBold"
                                                       FontSize="36"
                                                       CharacterSpacing="-0.72"
-                                                      Placeholder="0.00"
+                                                      Placeholder="{Binding AmountPlaceholder}"
                                                       MinimumHeightRequest="44"
                                                       SemanticProperties.Description="{x:Static resx:AppResources.NewTransaction_Amount}"
                                                       Text="{Binding EditedAmount, Mode=TwoWay}"/>
