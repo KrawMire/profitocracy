@@ -793,7 +793,22 @@
       <value>OK</value>
   </data>
   <data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
-      <value>El código debe contener solo 4 dígitos</value>
+      <value>Introduce 4 o 6 dígitos</value>
+  </data>
+  <data name="AuthSettings_Next" xml:space="preserve">
+      <value>Siguiente</value>
+  </data>
+  <data name="AuthSettings_CreatePin" xml:space="preserve">
+      <value>Crea un PIN</value>
+  </data>
+  <data name="AuthSettings_ChangePin" xml:space="preserve">
+      <value>Cambiar PIN</value>
+  </data>
+  <data name="AuthSettings_ConfirmPin" xml:space="preserve">
+      <value>Confirma el PIN</value>
+  </data>
+  <data name="AuthSettings_PinMismatch" xml:space="preserve">
+      <value>Los PIN no coinciden</value>
   </data>
   <data name="AuthSettings_PassCode" xml:space="preserve">
       <value>Código de acceso</value>
@@ -817,7 +832,7 @@
       <value>Usemos la biometría para autenticarte</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Falló la autenticación</value>
+      <value>Usar PIN</value>
   </data>
   <data name="Auth_Biometric_Subtitle" xml:space="preserve">
       <value>Usar biometría para autenticación</value>

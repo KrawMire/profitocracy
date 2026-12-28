@@ -1,3 +1,4 @@
+using Profitocracy.Mobile.Views.Auth;
 using Profitocracy.Mobile.Resources.Strings;
 using Profitocracy.Mobile.ViewModels.Auth;
 
@@ -15,7 +16,29 @@ public partial class AuthSettingsPage
 
     private void AuthSettingsPage_OnLoaded(object? sender, EventArgs e)
     {
+        Loaded -= AuthSettingsPage_OnLoaded;
         ProcessAction(_viewModel.Initialize);
+    }
+
+    private void Protection_OnToggled(object? sender, ToggledEventArgs e)
+    {
+        if (!e.Value)
+            _viewModel.IsEnabled = false;
+        else if (!_viewModel.IsEnabled)
+            OpenPinSetup();
+    }
+
+    private void ChangePin_OnClicked(object? sender, EventArgs e) => OpenPinSetup();
+
+    private void OpenPinSetup()
+    {
+        ProcessAction(async () =>
+        {
+            var title = _viewModel.IsEnabled ? AppResources.AuthSettings_ChangePin : AppResources.AuthSettings_CreatePin;
+            var page = new AuthPage(_viewModel.SetPin, title);
+            page.Disappearing += (_, _) => Protection.IsToggled = _viewModel.IsEnabled;
+            await Navigation.PushModalAsync(page);
+        });
     }
 
     private void SaveButton_OnClicked(object? sender, EventArgs e)

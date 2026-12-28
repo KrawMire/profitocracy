@@ -12,7 +12,8 @@ public class AuthPageViewModel : BaseNotifyObject
     private readonly ISettingsRepository _settingsRepository;
     private readonly IBiometric _biometricService;
 
-    private int _currentIndex;
+    private string _hash = string.Empty;
+    private string _pin = string.Empty;
     private static readonly Dictionary<string, int> ButtonNumbers = new()
     {
         { "Number1", 1 },
@@ -37,11 +38,23 @@ public class AuthPageViewModel : BaseNotifyObject
         _securityProvider = securityProvider;
         _settingsRepository = settingsRepository;
         _biometricService = biometricService;
-
-        PassCode = [-1, -1, -1, -1];
     }
 
-    public int[] PassCode { get; private set; }
+    internal int Length { get; private set; }
+    internal int Entered => _pin.Length;
+
+    internal async Task<bool> Initialize()
+    {
+        var settings = await _settingsRepository.GetCurrentSettings();
+        if (settings?.Authentication.PasswordHash is not { Length: > 0 } hash)
+            throw new InvalidOperationException(AppResources.CommonError_GetSettings);
+
+        var prefixed = hash is ['5' or '6', ':', ..];
+        Length = prefixed ? hash[0] - '0' : 4;
+        _hash = prefixed ? hash[2..] : hash;
+        _pin = string.Empty;
+        return settings.Authentication.IsBiometricAuthEnabled;
+    }
 
     public async ValueTask<int> ProcessButton(string buttonNumber)
     {
@@ -55,106 +68,30 @@ public class AuthPageViewModel : BaseNotifyObject
         switch (digit)
         {
             case -1:
-                RemoveDigit();
+                if (_pin.Length > 0)
+                    _pin = _pin[..^1];
                 return -1;
             case -2:
                 return await ValidateBiometricAsync();
         }
 
-        AddDigit(digit);
+        if (Length == 0)
+            return -1;
 
-        if (_currentIndex == 4)
-        {
-            return await ValidatePassCodeAsync();
-        }
+        _pin += (char)('0' + digit);
+        if (_pin.Length < Length)
+            return -1;
 
-        return -1;
-    }
-
-    private void AddDigit(int digit)
-    {
-        if (_currentIndex == 4)
-        {
-            return;
-        }
-
-        PassCode[_currentIndex] = digit;
-
-        if (_currentIndex < 4)
-        {
-            _currentIndex++;
-        }
-    }
-
-    private void RemoveDigit()
-    {
-        if (_currentIndex == 0 && PassCode[_currentIndex] == -1)
-        {
-            return;
-        }
-
-        PassCode[_currentIndex - 1] = -1;
-
-        if (_currentIndex > 0)
-        {
-            _currentIndex--;
-        }
-    }
-
-    private async Task<int> ValidatePassCodeAsync()
-    {
-        Exception? exception = null;
-
-        try
-        {
-            var settings = await _settingsRepository.GetCurrentSettings();
-
-            // In case when user at this page
-            // but there is no active password.
-            if (settings?.Authentication.PasswordHash is null
-                || string.IsNullOrEmpty(settings.Authentication.PasswordHash))
-            {
-                return 1;
-            }
-
-            var passCode = string.Join("", PassCode.Select(x => x.ToString()));
-            var isValid = _securityProvider.ValidatePassword(
-                passCode,
-                settings.Authentication.PasswordHash);
-
-            if (isValid)
-            {
-                return 1;
-            }
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
-        }
-        finally
-        {
-            PassCode = [-1, -1, -1, -1];
-            _currentIndex = 0;
-        }
-
-        if (exception is not null)
-        {
-            throw exception;
-        }
-
-        return 0;
+        var pin = _pin;
+        _pin = string.Empty;
+        return _securityProvider.ValidatePassword(pin, _hash) ? 1 : 0;
     }
 
     private async Task<int> ValidateBiometricAsync()
     {
         var settings = await _settingsRepository.GetCurrentSettings();
 
-        if (settings is null)
-        {
-            return 1;
-        }
-
-        if (!settings.Authentication.IsBiometricAuthEnabled)
+        if (settings?.Authentication.IsBiometricAuthEnabled != true)
         {
             return -2;
         }
