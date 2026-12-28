@@ -97,6 +97,7 @@ public class Currency : IEquatable<Currency>
         public static readonly Currency Vef = new("VEF", "Bs"); // Venezuelan Bolívar
         public static readonly Currency Vnd = new("VND", "₫"); // Vietnamese Dong
         public static readonly Currency Wst = new("WST", "WS$"); // Samoan Tala
+        public static readonly Currency Xno = new("XNO", "XNO"); // Nano
         public static readonly Currency Zar = new("ZAR", "R"); // South African Rand
 
         public static readonly Currency DefaultCurrency = Usd;
@@ -118,7 +119,7 @@ public class Currency : IEquatable<Currency>
             { Pyg.Code, Pyg }, { Ron.Code, Ron }, { Rsd.Code, Rsd }, { Sar.Code, Sar },
             { Sek.Code, Sek }, { Sgd.Code, Sgd }, { Thb.Code, Thb }, { Try.Code, Try },
             { Twd.Code, Twd }, { Vef.Code, Vef }, { Vnd.Code, Vnd }, { Wst.Code, Wst },
-            { Zar.Code, Zar }
+            { Xno.Code, Xno }, { Zar.Code, Zar }
         };
     }
 }

@@ -591,6 +591,9 @@
   <data name="Currencies_ETH" xml:space="preserve">
     <value>Ethereum</value>
   </data>
+  <data name="Currencies_XNO" xml:space="preserve">
+    <value>Nano</value>
+  </data>
   <data name="Settings_AboutApplication" xml:space="preserve">
     <value>Über</value>
   </data>

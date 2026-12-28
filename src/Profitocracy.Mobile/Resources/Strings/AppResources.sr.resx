@@ -591,6 +591,9 @@
   <data name="Currencies_ETH" xml:space="preserve">
     <value>Етер</value>
   </data>
+  <data name="Currencies_XNO" xml:space="preserve">
+    <value>Нано</value>
+  </data>
   <data name="Settings_AboutApplication" xml:space="preserve">
     <value>О апликацији</value>
   </data>
