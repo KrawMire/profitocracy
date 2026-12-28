@@ -117,6 +117,7 @@
                                                       BackgroundColor="Transparent"
                                                       VerticalOptions="Center"
                                                       HorizontalTextAlignment="End"
+                                                      StyleClass="UnsignedAmount"
                                                       Keyboard="Numeric"
                                                       FontFamily="SansBold"
                                                       FontSize="36"

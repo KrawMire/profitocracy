@@ -19,6 +19,9 @@ using Profitocracy.Mobile.Views.Overview.Pages;
 using Profitocracy.Mobile.Views.Settings.Pages;
 using Profitocracy.Mobile.Views.Shared.Controls;
 using Profitocracy.Mobile.Views.Transactions.Pages;
+#if ANDROID
+using static Profitocracy.Mobile.Platforms.Android.AndroidHandlers;
+#endif
 #if DEBUG
 using Microsoft.Extensions.Logging;
 #endif
@@ -50,8 +53,7 @@ public static class MauiProgram
 #if IOS
                 handlers.AddHandler<Shell, Platforms.iOS.Renderers.AppShellRenderer>();
 #elif ANDROID
-                handlers.AddHandler<Shell, Platforms.Android.Renderers.AppShellRenderer>();
-                Platforms.Android.MaterialPickers.Configure();
+                Platforms.Android.AndroidHandlers.Configure(handlers);
 #endif
             })
             .ConfigureEntries()
@@ -81,69 +83,52 @@ public static class MauiProgram
 		return app;
 	}
 
-	/// <summary>
-	/// Entries are drawn as outlined rounded fields of the design. A <see cref="BorderlessEntry"/>
-	/// sits on a surface tile, so it has neither the outline nor the native border/underline.
-	/// Mapped on the background, so the field is redrawn when the theme changes.
-	/// </summary>
+	// Redraw the border when a theme change updates the background.
 	private static MauiAppBuilder ConfigureEntries(this MauiAppBuilder mauiAppBuilder)
 	{
 		Microsoft.Maui.Handlers.EntryHandler.Mapper.AppendToMapping(nameof(IView.Background), (handler, view) =>
-		{
-			var isBorderless = view is BorderlessEntry;
-			var fill = (view as VisualElement)?.BackgroundColor ?? Colors.Transparent;
-			var stroke = GetThemeColor("Line", "DarkLine");
-#if IOS
-			var textField = handler.PlatformView;
-			textField.BorderStyle = UIKit.UITextBorderStyle.None;
+			DrawField(handler.PlatformView, view));
 
-			if (isBorderless)
-			{
-				return;
-			}
-
-			textField.Layer.CornerRadius = 12;
-			textField.Layer.BorderWidth = 1;
-			textField.Layer.BorderColor = stroke.ToCGColor();
-			textField.BackgroundColor = fill.ToPlatform();
-			textField.LeftView = new UIKit.UIView(new CoreGraphics.CGRect(0, 0, 12, 1));
-			textField.LeftViewMode = UIKit.UITextFieldViewMode.Always;
-			textField.RightView = new UIKit.UIView(new CoreGraphics.CGRect(0, 0, 12, 1));
-			textField.RightViewMode = UIKit.UITextFieldViewMode.Always;
-#elif ANDROID
-			var editText = handler.PlatformView;
-
-			if (isBorderless)
-			{
-				editText.BackgroundTintList =
-					Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
-				return;
-			}
-
-			var context = editText.Context!;
-			var field = new Android.Graphics.Drawables.GradientDrawable();
-			field.SetCornerRadius(context.ToPixels(12));
-			field.SetColor(fill.ToPlatform());
-			field.SetStroke((int)context.ToPixels(1), stroke.ToPlatform());
-
-			editText.Background = field;
-			var horizontal = (int)context.ToPixels(12);
-			var vertical = (int)context.ToPixels(10);
-			editText.SetPadding(horizontal, vertical, horizontal, vertical);
-#endif
-		});
+		Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping(nameof(IView.Background), (handler, view) =>
+			DrawField(handler.PlatformView, view));
+		Microsoft.Maui.Handlers.DatePickerHandler.Mapper.AppendToMapping(nameof(IView.Background), (handler, view) =>
+			DrawField(handler.PlatformView, view));
+		Microsoft.Maui.Handlers.TimePickerHandler.Mapper.AppendToMapping(nameof(IView.Background), (handler, view) =>
+			DrawField(handler.PlatformView, view));
 
 		return mauiAppBuilder;
 	}
 
-	private static Color GetThemeColor(string lightKey, string darkKey)
+#if IOS
+	private static void DrawField(UIKit.UITextField textField, IView view)
 	{
-		var app = Application.Current;
-		var key = app?.RequestedTheme == AppTheme.Dark ? darkKey : lightKey;
+		var fill = (view as VisualElement)?.BackgroundColor ?? Colors.Transparent;
 
-		return app?.Resources.TryGetValue(key, out var value) == true && value is Color color
-			? color
-			: Colors.Gray;
+		textField.BorderStyle = UIKit.UITextBorderStyle.None;
+		if (view is BorderlessEntry)
+			return;
+
+		textField.Layer.CornerRadius = 12;
+		textField.Layer.BorderWidth = 1;
+		textField.Layer.BorderColor = FieldBorderColor.ToCGColor();
+		textField.BackgroundColor = fill.ToPlatform();
+		textField.LeftView = new UIKit.UIView(new CoreGraphics.CGRect(0, 0, 12, 1));
+		textField.LeftViewMode = UIKit.UITextFieldViewMode.Always;
+		textField.RightView = new UIKit.UIView(new CoreGraphics.CGRect(0, 0, 12, 1));
+		textField.RightViewMode = UIKit.UITextFieldViewMode.Always;
+	}
+#endif
+
+	internal static Color FieldBorderColor
+	{
+		get
+		{
+			var app = Application.Current;
+			var key = app?.RequestedTheme == AppTheme.Dark ? "DarkLine" : "Line";
+			return app?.Resources.TryGetValue(key, out var value) == true && value is Color color
+				? color
+				: Colors.Gray;
+		}
 	}
 
 	private static MauiAppBuilder RegisterAppServices(this MauiAppBuilder mauiAppBuilder)

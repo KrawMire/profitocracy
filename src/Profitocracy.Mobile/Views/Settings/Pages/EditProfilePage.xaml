@@ -54,6 +54,7 @@
                                     SelectedItem="{Binding SelectedCurrency}"
                                     ItemDisplayBinding="{Binding Code}"/>
                             <Entry Grid.Column="2"
+                                   StyleClass="Amount"
                                    Keyboard="Numeric"
                                    IsEnabled="{Binding IsNewProfile}"
                                    Text="{Binding InitialBalance, Mode=TwoWay}"/>

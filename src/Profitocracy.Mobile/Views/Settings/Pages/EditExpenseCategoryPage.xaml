@@ -76,6 +76,7 @@
                                  IsVisible="{Binding IsPlannedAmountPresent}">
                         <Label Text="{x:Static resx:AppResources.AddCategory_PlannedAmount}"/>
                         <Entry Margin="0,4,0,0"
+                               StyleClass="Amount"
                                Keyboard="Numeric"
                                Text="{Binding PlannedAmount, Mode=TwoWay}"/>    
                     </StackLayout>
