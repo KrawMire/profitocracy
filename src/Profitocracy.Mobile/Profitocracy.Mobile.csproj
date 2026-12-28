@@ -22,6 +22,8 @@
 
         <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
         <CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)\GeneratedFiles</CompilerGeneratedFilesOutputPath>
+        <!-- Match the status bar to the page, including modals. -->
+        <MauiAndroidSystemBarsUseMauiChrome>true</MauiAndroidSystemBarsUseMauiChrome>
         <DefaultResourcesNamespace>Profitocracy.Mobile.Resources.Strings</DefaultResourcesNamespace>
     </PropertyGroup>
 
