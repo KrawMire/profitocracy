@@ -345,6 +345,8 @@
                 Margin="16,12,16,16"
                 Style="{StaticResource AccentButton}"
                 Text="{Binding SaveText}"
+                Pressed="ButtonAboveKeyboard_OnPressed"
+                Released="ButtonAboveKeyboard_OnReleased"
                 Clicked="EditTransactionButton_OnClicked"/>
     </Grid>
 </abstractions:BaseContentPage>

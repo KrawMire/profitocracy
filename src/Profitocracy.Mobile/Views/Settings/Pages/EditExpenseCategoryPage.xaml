@@ -88,6 +88,8 @@
                     Text="{x:Static resx:AppResources.AddCategory_SaveCategory}"
                     x:Name="AddCategoryButton"
                     VerticalOptions="End"
+                    Pressed="ButtonAboveKeyboard_OnPressed"
+                    Released="ButtonAboveKeyboard_OnReleased"
                     Clicked="AddCategoryButton_OnClicked"/>
         </Grid>
     </abstractions:BaseContentPage.Content>
