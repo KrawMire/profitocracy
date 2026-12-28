@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Material 3 date and time dialogs in MaterialPickers.cs use the app palette. -->
     <style name="MaterialPicker" parent="Theme.Material3.DayNight.Dialog">
         <!-- Disable the elevation overlay so Material does not tint the surface with the primary color. -->
         <item name="elevationOverlayEnabled">false</item>
@@ -52,5 +51,33 @@
         <item name="materialTimePickerStyle">@style/Widget.Material3.MaterialTimePicker</item>
         <item name="imageButtonStyle">@style/Widget.Material3.Button.IconButton</item>
         <item name="materialTimePickerTitleStyle">@style/TextAppearance.Material3.MaterialTimePicker.Title</item>
+    </style>
+
+    <!-- MAUI uses this theme for picker lists and alerts. The attributes come from
+         ThemeOverlay.Material3.MaterialAlertDialog and its parents. -->
+    <style name="MauiAlertDialogTheme" parent="MaterialPicker">
+        <!-- aapt2 merges the two styles, so set colorPrimary here to override MAUI's default. -->
+        <item name="colorPrimary">@color/pickerPrimary</item>
+        <!-- Selected radio button color. -->
+        <item name="colorSecondary">@color/pickerPrimary</item>
+        <!-- Clear the default radius so Material 3 can round the corners. -->
+        <item name="android:dialogCornerRadius">@null</item>
+        <!-- MAUI alerts and action sheets bypass MaterialAlertDialogBuilder, so they need an explicit background. -->
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Material3</item>
+        <item name="android:windowElevation">@dimen/m3_alert_dialog_elevation</item>
+        <item name="android:checkedTextViewStyle">@style/Widget.Material3.CheckedTextView</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Material3.Button.TextButton.Dialog.Flush</item>
+        <item name="materialAlertDialogTitlePanelStyle">@style/MaterialAlertDialog.Material3.Title.Panel</item>
+        <item name="materialAlertDialogTitleIconStyle">@style/MaterialAlertDialog.Material3.Title.Icon</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.Material3.Title.Text</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.Material3.Body.Text</item>
+        <item name="android:windowAnimationStyle">@style/MaterialAlertDialog.Material3.Animation</item>
+        <item name="materialAlertDialogButtonSpacerVisibility">@integer/mtrl_view_invisible</item>
+        <item name="android:windowMinWidthMajor">@dimen/abc_dialog_min_width_major</item>
+        <item name="android:windowMinWidthMinor">@dimen/abc_dialog_min_width_minor</item>
     </style>
 </resources>

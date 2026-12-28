@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The inset leaves space between the dialog and the screen edges. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="24dp">
+    <shape android:shape="rectangle">
+        <corners android:radius="28dp" />
+        <solid android:color="@color/pickerSurface" />
+    </shape>
+</inset>
