@@ -1401,4 +1401,19 @@
   <data name="CommonError_InvalidBackup" xml:space="preserve">
     <value>Rezervna kopija je oštećena ili ne sadrži profile</value>
   </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Kako ovo radi</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Dodirnite + da unesete rashod ili prihod. Možete da podesite koliko često se transakcija ponavlja ili da izaberete drugu valutu.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Dnevni budžet pokazuje koliko možete da potrošite danas. Ako potrošite manje, aplikacija raspoređuje razliku na preostale dane u mesecu.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Gde se čuvaju vaši podaci</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Razumem</value>
+  </data>
 </root>

@@ -79,6 +79,12 @@
                         IsVisible="False"
                         Text="{x:Static resx:AppResources.EditProfile_RestoreFromBackup}"
                         Clicked="RestoreButton_OnClicked"/>
+                <Button x:Name="TourButton"
+                        Style="{StaticResource SecondaryButton}"
+                        BorderWidth="0"
+                        IsVisible="False"
+                        Text="{x:Static resx:AppResources.Tour_Title}"
+                        Clicked="TourButton_OnClicked"/>
             </VerticalStackLayout>
         </Grid>
     </abstractions:BaseContentPage.Content>

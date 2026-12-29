@@ -1401,4 +1401,19 @@
   <data name="CommonError_InvalidBackup" xml:space="preserve">
     <value>Die Sicherung ist beschädigt oder enthält keine Profile</value>
   </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>So funktioniert’s</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Tippe auf +, um eine Ausgabe oder Einnahme einzutragen. Du kannst festlegen, wie oft sich die Buchung wiederholt, oder eine andere Währung wählen.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Dein Tagesbudget zeigt dir, wie viel du heute ausgeben kannst. Was übrig bleibt, verteilt die App auf die restlichen Tage des Monats.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Wo deine Daten gespeichert werden</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Verstanden</value>
+  </data>
 </root>

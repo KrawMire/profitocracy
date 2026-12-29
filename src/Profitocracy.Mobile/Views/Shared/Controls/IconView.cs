@@ -26,8 +26,6 @@ public class IconView : ContentView
             StrokeLineJoin = PenLineJoin.Round,
             HorizontalOptions = LayoutOptions.Start,
             VerticalOptions = LayoutOptions.Start,
-            WidthRequest = GridSize,
-            HeightRequest = GridSize,
         };
 
         Content = _path;
@@ -98,6 +96,9 @@ public class IconView : ContentView
         _path.Data = string.IsNullOrEmpty(Data)
             ? null
             : (Geometry?)GeometryConverter.ConvertFromInvariantString(Data);
+
+        // Changing Path.Data clears the transform, so reapply the scale.
+        UpdateSize();
     }
 
     private void UpdateSize()
@@ -107,9 +108,12 @@ public class IconView : ContentView
         WidthRequest = Size;
         HeightRequest = Size;
 
-        // MAUI shifts overflowing paths before scaling them. Keep the path at GridSize
-        // and use the margin to match the scaled icon's bounds.
-        _path.Margin = new Thickness(0, 0, Size - GridSize, Size - GridSize);
+        // MAUI clips the path before scaling it. A negative margin lets smaller icons
+        // keep the full drawing area.
+        var pathSize = Math.Max(Size, GridSize);
+        _path.WidthRequest = pathSize;
+        _path.HeightRequest = pathSize;
+        _path.Margin = new Thickness(0, 0, Size - pathSize, Size - pathSize);
         _path.RenderTransform = new ScaleTransform(scale, scale);
         _path.StrokeThickness = StrokeWidth * scale;
     }

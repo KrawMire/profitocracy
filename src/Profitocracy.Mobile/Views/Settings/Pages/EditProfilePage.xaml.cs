@@ -1,6 +1,7 @@
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Services;
 using Profitocracy.Mobile.ViewModels.Profiles;
+using Profitocracy.Mobile.Views.Tour;
 
 namespace Profitocracy.Mobile.Views.Settings.Pages;
 
@@ -27,7 +28,7 @@ public partial class EditProfilePage : BaseContentPage
     }
 
     /// <summary>
-    /// During setup, users can restore a backup instead of creating a profile.
+    /// During setup, users can preview the app or restore a backup.
     /// The close button stays hidden.
     /// </summary>
     /// <param name="completed">Called after the user creates or restores a profile.</param>
@@ -36,6 +37,7 @@ public partial class EditProfilePage : BaseContentPage
         _setupCompleted = completed;
         Header.IsCloseVisible = false;
         RestoreButton.IsVisible = true;
+        TourButton.IsVisible = true;
     }
 
     private void Button_OnClicked(object? sender, EventArgs e)
@@ -84,6 +86,9 @@ public partial class EditProfilePage : BaseContentPage
         });
     }
 
+    private void TourButton_OnClicked(object? sender, EventArgs e)
+        => ProcessAction(async () => await Navigation.PushModalAsync(new TourPage()));
+
     private void CloseButton_OnClicked(object? sender, EventArgs e)
     {
         ProcessAction(async () =>
@@ -94,6 +99,9 @@ public partial class EditProfilePage : BaseContentPage
 
     private void EditProfilePage_OnLoaded(object? sender, EventArgs e)
     {
+        // iOS fires Loaded again after the tour. Running setup twice would reset the selected currency.
+        Loaded -= EditProfilePage_OnLoaded;
+
         ProcessAction(async () =>
         {
             await _viewModel.Initialize();
