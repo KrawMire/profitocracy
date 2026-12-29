@@ -1,6 +1,12 @@
+using Profitocracy.Core.Domain.Model.Profiles;
+using Profitocracy.Core.Domain.Model.Transactions;
+using Profitocracy.Core.Exceptions;
 using Profitocracy.Core.Integrations;
+using Profitocracy.Infrastructure.Abstractions.Internal;
 using Profitocracy.Infrastructure.Integrations.Models;
 using Profitocracy.Infrastructure.Persistence.Sqlite.Configuration;
+using Profitocracy.Infrastructure.Persistence.Sqlite.Models.Profile;
+using Profitocracy.Infrastructure.Persistence.Sqlite.Models.Transaction;
 using Profitocracy.Infrastructure.Persistence.Sqlite.Repositories;
 using System.Xml.Serialization;
 
@@ -12,6 +18,8 @@ internal sealed class BackupProvider : IBackupProvider
     private readonly ProfileRepository _profileRepository;
     private readonly CategoryRepository _categoryRepository;
     private readonly TransactionRepository _transactionRepository;
+    private readonly IInfrastructureMapper<Profile, ProfileModel> _profileMapper;
+    private readonly IInfrastructureMapper<Transaction, TransactionModel> _transactionMapper;
 
     public string BackupFileExtension => "v1pfbkp";
 
@@ -19,108 +27,97 @@ internal sealed class BackupProvider : IBackupProvider
         DbConnection database,
         ProfileRepository profileRepository,
         CategoryRepository categoryRepository,
-        TransactionRepository transactionRepository)
+        TransactionRepository transactionRepository,
+        IInfrastructureMapper<Profile, ProfileModel> profileMapper,
+        IInfrastructureMapper<Transaction, TransactionModel> transactionMapper)
     {
         _database = database;
         _profileRepository = profileRepository;
         _categoryRepository = categoryRepository;
         _transactionRepository = transactionRepository;
+        _profileMapper = profileMapper;
+        _transactionMapper = transactionMapper;
     }
 
-    public IAsyncEnumerable<(int Current, int Total)> ImportDataAsync(Stream backupFileStream)
+    public async Task ImportDataAsync(Stream backupFileStream, IProgress<(int Current, int Total)>? progress = null)
     {
-        var serializer = new XmlSerializer(typeof(BackupModelV1));
+        var (model, currentProfile) = ReadBackup(backupFileStream);
 
-        var abstractModel = serializer.Deserialize(backupFileStream);
+        object[] items = [.. model.Profiles!, .. model.Categories ?? [], .. model.Transactions ?? []];
 
-        if (abstractModel is null)
+        await _database.Init();
+        await _database.Database.RunInTransactionAsync(connection =>
         {
-            throw new Exception("Deserializing the backup file failed.");
-        }
+            currentProfile.IsCurrent = connection.Table<ProfileModel>().FirstOrDefault(p => p.IsCurrent) is null;
 
-        var model = (BackupModelV1)abstractModel;
-
-        return LoadDataFromBackupAsync(model);
+            for (var i = 0; i < items.Length; i++)
+            {
+                connection.Insert(items[i]);
+                progress?.Report((i + 1, items.Length));
+            }
+        });
     }
 
-    private async IAsyncEnumerable<(int Current, int Total)> LoadDataFromBackupAsync(BackupModelV1 model)
+    /// <summary>
+    /// Assigns new IDs to the backup data before writing anything to the database.
+    /// </summary>
+    /// <returns>The backup and the profile to use if none is selected locally.</returns>
+    private (BackupModelV1 Model, ProfileModel CurrentProfile) ReadBackup(Stream backupFileStream)
     {
-        if (model.Profiles is null || model.Profiles.Count == 0)
+        try
         {
-            yield break;
+            var model = (BackupModelV1)new XmlSerializer(typeof(BackupModelV1)).Deserialize(backupFileStream)!;
+            var currentProfile = model.Profiles!.FirstOrDefault(p => p.IsCurrent) ?? model.Profiles![0];
+
+            PrepareForImport(model);
+
+            return (model, currentProfile);
         }
+        catch (Exception ex)
+        {
+            throw new InvalidBackupException(ex);
+        }
+    }
 
-        var totalObjects = model.Profiles.Count;
-        totalObjects += model.Categories?.Count ?? 0;
-        totalObjects += model.Transactions?.Count ?? 0;
-
-        var currentIndex = 0;
-
+    private void PrepareForImport(BackupModelV1 model)
+    {
         var newProfileIds = new Dictionary<Guid, Guid>();
 
-        foreach (var profile in model.Profiles)
+        foreach (var profile in model.Profiles!)
         {
             var newId = Guid.NewGuid();
             newProfileIds.Add(profile.Id, newId);
             profile.Id = newId;
             profile.IsCurrent = false;
 
-            await _profileRepository.CreateInternal(profile);
-
-            currentIndex++;
-
-            yield return (currentIndex, totalObjects);
+            // Reject unreadable profiles before writing to the database.
+            _ = _profileMapper.MapToDomain(profile);
         }
 
         var newCategoryIds = new Dictionary<Guid, Guid>();
 
-        if (model.Categories is not null)
+        foreach (var category in model.Categories ?? [])
         {
-            foreach (var category in model.Categories)
-            {
-                var newId = Guid.NewGuid();
-                newCategoryIds.Add(category.Id, newId);
-
-                var profileId = newProfileIds[category.ProfileId];
-                category.Id = newId;
-                category.ProfileId = profileId;
-
-                await _categoryRepository.CreateInternal(category);
-
-                currentIndex++;
-
-                yield return (currentIndex, totalObjects);
-            }
+            var newId = Guid.NewGuid();
+            newCategoryIds.Add(category.Id, newId);
+            category.Id = newId;
+            category.ProfileId = newProfileIds[category.ProfileId];
         }
 
-        if (model.Transactions is not null)
+        foreach (var transaction in model.Transactions ?? [])
         {
-            foreach (var transaction in model.Transactions)
+            transaction.Id = Guid.NewGuid();
+            transaction.ProfileId = newProfileIds[transaction.ProfileId];
+
+            if (transaction.CategoryId is not null)
             {
-                var newId = Guid.NewGuid();
-                var profileId = newProfileIds[transaction.ProfileId];
-
-                if (transaction.CategoryId is not null)
-                {
-                    var categoryId = newCategoryIds[transaction.CategoryId.Value];
-                    transaction.CategoryId = categoryId;
-                }
-
-                transaction.Id = newId;
-                transaction.ProfileId = profileId;
-
-                // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
-                if (transaction.SourceCurrencyCode is null)
-                {
-                    var transactionProfile = model.Profiles.First(p => p.Id == profileId);
-                    transaction.SourceCurrencyCode = transactionProfile.CurrencyCode;
-                }
-
-                await _transactionRepository.CreateInternal(transaction);
-
-                currentIndex++;
-                yield return (currentIndex, totalObjects);
+                transaction.CategoryId = newCategoryIds[transaction.CategoryId.Value];
             }
+
+            // ReSharper disable once NullCoalescingConditionIsAlwaysNotNullAccordingToAPIContract
+            transaction.SourceCurrencyCode ??= model.Profiles.First(p => p.Id == transaction.ProfileId).CurrencyCode;
+
+            _ = _transactionMapper.MapToDomain(transaction);
         }
     }
 

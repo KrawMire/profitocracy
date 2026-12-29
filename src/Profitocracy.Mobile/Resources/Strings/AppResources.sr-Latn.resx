@@ -1395,4 +1395,10 @@
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Iznos</value>
   </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Vrati iz rezervne kopije</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>Rezervna kopija je oštećena ili ne sadrži profile</value>
+  </data>
 </root>

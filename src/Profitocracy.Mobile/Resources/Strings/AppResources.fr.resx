@@ -1395,4 +1395,10 @@
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Montant</value>
   </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restaurer depuis une sauvegarde</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>La sauvegarde est endommagée ou ne contient aucun profil</value>
+  </data>
 </root>

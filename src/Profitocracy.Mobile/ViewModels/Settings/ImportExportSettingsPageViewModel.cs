@@ -2,7 +2,7 @@ using CommunityToolkit.Maui.Storage;
 using Profitocracy.Core.Integrations;
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Resources.Strings;
-using System.Diagnostics;
+using Profitocracy.Mobile.Services;
 
 namespace Profitocracy.Mobile.ViewModels.Settings;
 
@@ -10,6 +10,7 @@ public class ImportExportSettingsPageViewModel : BaseNotifyObject
 {
     private const string BackupFileName = "profitocracy_backup";
     private readonly IBackupProvider _backupProvider;
+    private readonly BackupImportService _backupImportService;
 
     private bool _isExportingProfiles;
     private bool _isExportingCategories;
@@ -19,9 +20,12 @@ public class ImportExportSettingsPageViewModel : BaseNotifyObject
     private int _totalImportIndex;
     private float _importProgress;
 
-    public ImportExportSettingsPageViewModel(IBackupProvider backupProvider)
+    public ImportExportSettingsPageViewModel(
+        IBackupProvider backupProvider,
+        BackupImportService backupImportService)
     {
         _backupProvider = backupProvider;
+        _backupImportService = backupImportService;
     }
 
     public bool IsExportingProfiles
@@ -112,66 +116,27 @@ public class ImportExportSettingsPageViewModel : BaseNotifyObject
 
     public async Task ImportAsync()
     {
-        var pickOptions = new PickOptions
+        var progress = new Progress<(int Current, int Total)>(value =>
         {
-            PickerTitle = AppResources.ImportExport_SelectBackupFile,
-        };
-
-        var result = await FilePicker.Default.PickAsync(pickOptions);
-
-        if (result is null)
-        {
-            throw new Exception(AppResources.CommonError_NoDataToImport);
-        }
-
-        var correctExtension = result.FileName.EndsWith(
-            _backupProvider.BackupFileExtension,
-            StringComparison.InvariantCultureIgnoreCase);
-
-        if (!correctExtension)
-        {
-            throw new Exception(AppResources.CommonError_WrongFileExtension);
-        }
-
-        Exception? exception = null;
+            IsShowImportProgress = true;
+            CurrentImportIndex = value.Current;
+            TotalImportIndex = value.Total;
+            ImportProgress = value.Current / (float)value.Total;
+        });
 
         try
         {
-            MainThread.BeginInvokeOnMainThread(() =>
+            if (!await _backupImportService.PickAndImportAsync(progress))
             {
-                IsShowImportProgress = true;
-            });
-
-            await using var backupFileStream = await result.OpenReadAsync();
-
-            await foreach (var (current, total) in _backupProvider.ImportDataAsync(backupFileStream))
-            {
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    CurrentImportIndex = current;
-                    TotalImportIndex = total;
-                    ImportProgress = total > 0 ? current / (float)total : 0;
-                });
+                throw new Exception(AppResources.CommonError_NoDataToImport);
             }
-        }
-        catch (Exception ex)
-        {
-            exception = ex;
         }
         finally
         {
-            MainThread.BeginInvokeOnMainThread(() =>
-            {
-                IsShowImportProgress = false;
-                CurrentImportIndex = 0;
-                TotalImportIndex = 0;
-                ImportProgress = 0;
-            });
-        }
-
-        if (exception is not null)
-        {
-            throw exception;
+            IsShowImportProgress = false;
+            CurrentImportIndex = 0;
+            TotalImportIndex = 0;
+            ImportProgress = 0;
         }
     }
 

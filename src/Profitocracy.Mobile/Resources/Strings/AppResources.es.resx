@@ -1395,4 +1395,10 @@
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Importe</value>
   </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restaurar desde una copia de seguridad</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>La copia de seguridad está dañada o no contiene perfiles</value>
+  </data>
 </root>

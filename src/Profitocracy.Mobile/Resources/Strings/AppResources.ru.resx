@@ -1395,4 +1395,10 @@
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Сумма</value>
   </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Восстановить из резервной копии</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>Резервная копия повреждена или не содержит профилей</value>
+  </data>
 </root>

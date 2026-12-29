@@ -13,15 +13,20 @@ public interface IBackupProvider
 
     /// <summary>
     /// Asynchronously imports backup data from the provided stream.
+    /// If the import fails, all changes are rolled back.
+    /// If no profile is selected locally, the app uses the one marked as current
+    /// in the backup or falls back to the first one.
     /// </summary>
     /// <param name="backupFileStream">
     /// The stream containing the backup data to import.
     /// </param>
-    /// <returns>
-    /// Returns the current index of an importing object
-    /// and the total amount of objects to import on each iteration.
-    /// </returns>
-    IAsyncEnumerable<(int Current, int Total)> ImportDataAsync(Stream backupFileStream);
+    /// <param name="progress">
+    /// Reports the number of items imported so far and the total count.
+    /// </param>
+    /// <exception cref="Exceptions.InvalidBackupException">
+    /// The backup is damaged or has no profiles.
+    /// </exception>
+    Task ImportDataAsync(Stream backupFileStream, IProgress<(int Current, int Total)>? progress = null);
 
     /// <summary>
     /// Asynchronously exports backup data to a stream based on the specified inclusion options.

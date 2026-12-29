@@ -855,4 +855,11 @@
     <value>Bars above twice the allowance are cut short.</value>
   </data><data name="NewTransaction_Amount" xml:space="preserve">
     <value>Amount</value>
-  </data></root>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restore from a backup</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>The backup is damaged or has no profiles</value>
+  </data>
+</root>
