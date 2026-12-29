@@ -22,6 +22,7 @@ public class Category : AggregateRoot<Guid>
     /// Represents the name of the category.
     /// </summary>
     public required string Name { get; init; }
+    public string? IconKey { get; init; }
 
     /// <summary>
     /// Represents the planned monetary amount allocated or associated with a category.

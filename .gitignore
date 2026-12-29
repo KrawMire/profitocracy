@@ -232,3 +232,13 @@ _Pvt_Extensions
 
 # FAKE - F# Make
 .fake/
+
+# Skills downloaded from GitHub
+.github/skills/*
+
+# Build artifacts
+deploy/*
+
+# Project specific secrets
+*.keystore
+.env

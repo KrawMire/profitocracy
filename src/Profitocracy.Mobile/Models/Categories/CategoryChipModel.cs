@@ -11,6 +11,7 @@ public class CategoryChipModel : BaseNotifyObject
 
     public required CategoryModel Category { get; init; }
     public required string Name { get; init; }
+    public required string IconData { get; init; }
 
     public bool IsSelected
     {

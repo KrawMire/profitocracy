@@ -213,6 +213,9 @@
   <data name="Pages_NewCategory" xml:space="preserve">
     <value>Категория</value>
   </data>
+  <data name="AddCategory_Icon" xml:space="preserve">
+    <value>Значок категории</value>
+  </data>
   <data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Название категории</value>
   </data>
@@ -591,6 +594,9 @@
   <data name="Currencies_ETH" xml:space="preserve">
     <value>Эфир</value>
   </data>
+  <data name="Currencies_XNO" xml:space="preserve">
+    <value>Нано</value>
+  </data>
   <data name="Settings_AboutApplication" xml:space="preserve">
     <value>О приложении</value>
   </data>
@@ -790,7 +796,22 @@
       <value>OK</value>
   </data>
   <data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
-      <value>Пароль должен содержать только 4 цифры</value>
+      <value>Введите 4 или 6 цифр</value>
+  </data>
+  <data name="AuthSettings_Next" xml:space="preserve">
+      <value>Далее</value>
+  </data>
+  <data name="AuthSettings_CreatePin" xml:space="preserve">
+      <value>Создайте PIN</value>
+  </data>
+  <data name="AuthSettings_ChangePin" xml:space="preserve">
+      <value>Изменить PIN</value>
+  </data>
+  <data name="AuthSettings_ConfirmPin" xml:space="preserve">
+      <value>Повторите PIN</value>
+  </data>
+  <data name="AuthSettings_PinMismatch" xml:space="preserve">
+      <value>PIN-коды не совпадают</value>
   </data>
   <data name="AuthSettings_PassCode" xml:space="preserve">
       <value>Пароль</value>
@@ -814,7 +835,7 @@
       <value>Давайте используем биометрию для вашей аутентификации</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Сбой аутентификации</value>
+      <value>Ввести PIN</value>
   </data>
   <data name="Auth_Biometric_Subtitle" xml:space="preserve">
       <value>Использование биометрии для аутентификации</value>

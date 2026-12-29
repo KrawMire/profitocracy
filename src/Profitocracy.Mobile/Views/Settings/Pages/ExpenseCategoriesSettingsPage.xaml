@@ -81,7 +81,8 @@
                                                     <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource OverTint}, Dark={StaticResource DarkOverTint}}"/>
                                                 </DataTrigger>
                                             </Border.Triggers>
-                                            <controls:IconView Data="{x:Static controls:Icons.Tag}"
+                                            <controls:IconView Data="{Binding IconData}"
+                                                               Size="24"
                                                                HorizontalOptions="Center"
                                                                VerticalOptions="Center"
                                                                Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}">

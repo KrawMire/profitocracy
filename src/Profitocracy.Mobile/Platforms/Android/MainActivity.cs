@@ -1,8 +1,11 @@
 ﻿using Android.App;
 using Android.Content.PM;
+using Android.Content.Res;
 using Android.OS;
+using AndroidX.Core.View;
 using AndroidX.Work;
 using Profitocracy.Mobile.Platforms.Android.Work;
+using Configuration = Android.Content.Res.Configuration;
 
 namespace Profitocracy.Mobile;
 
@@ -16,6 +19,7 @@ public class MainActivity : MauiAppCompatActivity
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
+        UpdateNavigationBarIcons(Resources?.Configuration);
 
         // Initialize any platform-specific services or configurations here
         var repeatInterval =
@@ -32,5 +36,21 @@ public class MainActivity : MauiAppCompatActivity
                 .Build())
             .Build();
         WorkManager.GetInstance(this).Enqueue(recurringTransactionWorkRequest);
+    }
+
+    public override void OnConfigurationChanged(Configuration newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+        UpdateNavigationBarIcons(newConfig);
+    }
+
+    // On Android 11+, MAUI Chrome leaves the navigation buttons white even on light pages.
+    private void UpdateNavigationBarIcons(Configuration? configuration)
+    {
+        if (!OperatingSystem.IsAndroidVersionAtLeast(30) || Window is null)
+            return;
+
+        if (WindowCompat.GetInsetsController(Window, Window.DecorView) is { } controller)
+            controller.AppearanceLightNavigationBars = (configuration?.UiMode & UiMode.NightMask) != UiMode.NightYes;
     }
 }

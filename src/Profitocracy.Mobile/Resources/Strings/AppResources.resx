@@ -1,1378 +1,858 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
-  <!--
-    Microsoft ResX Schema
-
-    Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
-    associated with the data types.
-
-    Example:
-
-    ... ado.net/XML headers & schema ...
-    <resheader name="resmimetype">text/microsoft-resx</resheader>
-    <resheader name="version">2.0</resheader>
-    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
-    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-
-    There are any number of "resheader" rows that contain simple
-    name/value pairs.
-
-    Each data row contains a name, and value. The row also contains a
-    type or mimetype. Type corresponds to a .NET class that support
-    text/value conversion through the TypeConverter architecture.
-    Classes that don't support this are serialized and stored with the
-    mimetype set.
-
-    The mimetype is used for serialized objects, and tells the
-    ResXResourceReader how to depersist the object. This is currently not
-    extensible. For a given mimetype the value must be set accordingly:
-
-    Note - application/x-microsoft.net.object.binary.base64 is the format
-    that the ResXResourceWriter will generate, however the reader can
-    read any of the formats listed below.
-
-    mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with
-            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
-
-    mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
-    -->
-  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
-    <xsd:element name="root" msdata:IsDataSet="true">
-      <xsd:complexType>
-        <xsd:choice maxOccurs="unbounded">
-          <xsd:element name="metadata">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" />
-              </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string" />
-              <xsd:attribute name="type" type="xsd:string" />
-              <xsd:attribute name="mimetype" type="xsd:string" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="assembly">
-            <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string" />
-              <xsd:attribute name="name" type="xsd:string" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="data">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-              <xsd:attribute ref="xml:space" />
-            </xsd:complexType>
-          </xsd:element>
-          <xsd:element name="resheader">
-            <xsd:complexType>
-              <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-              </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" />
-            </xsd:complexType>
-          </xsd:element>
-        </xsd:choice>
-      </xsd:complexType>
-    </xsd:element>
-  </xsd:schema>
-  <resheader name="resmimetype">
-    <value>text/microsoft-resx</value>
-  </resheader>
-  <resheader name="version">
-    <value>2.0</value>
-  </resheader>
-  <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </resheader>
-  <data name="EditProfile_Profile" xml:space="preserve">
+<?xml version="1.0" encoding="utf-8"?><root><xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"><xsd:import namespace="http://www.w3.org/XML/1998/namespace" /><xsd:element name="root" msdata:IsDataSet="true"><xsd:complexType><xsd:choice maxOccurs="unbounded"><xsd:element name="metadata"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" /></xsd:sequence><xsd:attribute name="name" use="required" type="xsd:string" /><xsd:attribute name="type" type="xsd:string" /><xsd:attribute name="mimetype" type="xsd:string" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element><xsd:element name="assembly"><xsd:complexType><xsd:attribute name="alias" type="xsd:string" /><xsd:attribute name="name" type="xsd:string" /></xsd:complexType></xsd:element><xsd:element name="data"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /><xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" /><xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" /><xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" /><xsd:attribute ref="xml:space" /></xsd:complexType></xsd:element><xsd:element name="resheader"><xsd:complexType><xsd:sequence><xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" /></xsd:sequence><xsd:attribute name="name" type="xsd:string" use="required" /></xsd:complexType></xsd:element></xsd:choice></xsd:complexType></xsd:element></xsd:schema><resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>2.0</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="EditProfile_Profile" xml:space="preserve">
     <value>Profile</value>
-  </data>
-  <data name="Pages_Home" xml:space="preserve">
+  </data><data name="Pages_Home" xml:space="preserve">
     <value>Home</value>
-  </data>
-  <data name="Home_Balance" xml:space="preserve">
+  </data><data name="Home_Balance" xml:space="preserve">
     <value>Balance</value>
-  </data>
-  <data name="Home_DailyAmounts" xml:space="preserve">
+  </data><data name="Home_DailyAmounts" xml:space="preserve">
     <value>Daily amounts</value>
-  </data>
-  <data name="Home_TomorrowBalance" xml:space="preserve">
+  </data><data name="Home_TomorrowBalance" xml:space="preserve">
     <value>Tomorrow</value>
-  </data>
-  <data name="Home_TodayBalance" xml:space="preserve">
+  </data><data name="Home_TodayBalance" xml:space="preserve">
     <value>Today</value>
-  </data>
-  <data name="Home_SpendingTypes" xml:space="preserve">
+  </data><data name="Home_SpendingTypes" xml:space="preserve">
     <value>Spending types</value>
-  </data>
-  <data name="Home_Main" xml:space="preserve">
+  </data><data name="Home_Main" xml:space="preserve">
     <value>Main</value>
-  </data>
-  <data name="Home_Secondary" xml:space="preserve">
+  </data><data name="Home_Secondary" xml:space="preserve">
     <value>Secondary</value>
-  </data>
-  <data name="Home_Saved" xml:space="preserve">
+  </data><data name="Home_Saved" xml:space="preserve">
     <value>Saved</value>
-  </data>
-  <data name="Settings_Categories" xml:space="preserve">
+  </data><data name="Settings_Categories" xml:space="preserve">
     <value>Categories</value>
-  </data>
-  <data name="Home_NoCategories" xml:space="preserve">
+  </data><data name="Home_NoCategories" xml:space="preserve">
     <value>There is no categories</value>
-  </data>
-  <data name="EditProfile_ProfileName" xml:space="preserve">
+  </data><data name="EditProfile_ProfileName" xml:space="preserve">
     <value>Profile name</value>
-  </data>
-  <data name="EditProfile_InitialBalance" xml:space="preserve">
+  </data><data name="EditProfile_InitialBalance" xml:space="preserve">
     <value>Initial balance</value>
-  </data>
-  <data name="EditProfile_SaveProfile" xml:space="preserve">
+  </data><data name="EditProfile_SaveProfile" xml:space="preserve">
     <value>Save profile</value>
-  </data>
-  <data name="Pages_Transactions" xml:space="preserve">
+  </data><data name="Pages_Transactions" xml:space="preserve">
     <value>Transactions</value>
-  </data>
-  <data name="AddTransaction_Income" xml:space="preserve">
+  </data><data name="AddTransaction_Income" xml:space="preserve">
     <value>Income</value>
-  </data>
-  <data name="Pages_Settings" xml:space="preserve">
+  </data><data name="Pages_Settings" xml:space="preserve">
     <value>Settings</value>
-  </data>
-  <data name="Pages_NewTransaction" xml:space="preserve">
+  </data><data name="Pages_NewTransaction" xml:space="preserve">
     <value>Transaction</value>
-  </data>
-  <data name="AddTransaction_Expense" xml:space="preserve">
+  </data><data name="AddTransaction_Expense" xml:space="preserve">
     <value>Expense</value>
-  </data>
-  <data name="AddTransaction_Category" xml:space="preserve">
+  </data><data name="AddTransaction_Category" xml:space="preserve">
     <value>Category</value>
-  </data>
-  <data name="AddTransaction_Amount" xml:space="preserve">
+  </data><data name="AddTransaction_Amount" xml:space="preserve">
     <value>Amount in main currency</value>
-  </data>
-  <data name="AddTransaction_Description" xml:space="preserve">
+  </data><data name="AddTransaction_Description" xml:space="preserve">
     <value>Description</value>
-  </data>
-  <data name="AddTransaction_Date" xml:space="preserve">
+  </data><data name="AddTransaction_Date" xml:space="preserve">
     <value>Date</value>
-  </data>
-  <data name="AddTransaction_SaveTransaction" xml:space="preserve">
+  </data><data name="AddTransaction_SaveTransaction" xml:space="preserve">
     <value>Save transaction</value>
-  </data>
-  <data name="Settings_Application" xml:space="preserve">
+  </data><data name="Settings_Application" xml:space="preserve">
     <value>Application</value>
-  </data>
-  <data name="Settings_General" xml:space="preserve">
+  </data><data name="Settings_General" xml:space="preserve">
     <value>General</value>
-  </data>
-  <data name="Settings_Profiles" xml:space="preserve">
+  </data><data name="Settings_Profiles" xml:space="preserve">
     <value>Profiles</value>
-  </data>
-  <data name="Settings_Theme" xml:space="preserve">
+  </data><data name="Settings_Theme" xml:space="preserve">
     <value>Theme</value>
-  </data>
-  <data name="Settings_Language" xml:space="preserve">
+  </data><data name="Settings_Language" xml:space="preserve">
     <value>Language</value>
-  </data>
-  <data name="Categories_NoLimits" xml:space="preserve">
+  </data><data name="Categories_NoLimits" xml:space="preserve">
     <value>No limits</value>
-  </data>
-  <data name="Pages_NewCategory" xml:space="preserve">
+  </data><data name="Pages_NewCategory" xml:space="preserve">
     <value>Category</value>
-  </data>
-  <data name="AddCategory_CategoryName" xml:space="preserve">
+  </data><data name="AddCategory_Icon" xml:space="preserve">
+    <value>Category icon</value>
+  </data><data name="AddCategory_CategoryName" xml:space="preserve">
     <value>Category name</value>
-  </data>
-  <data name="AddCategory_SpecifyPlannedAmount" xml:space="preserve">
+  </data><data name="AddCategory_SpecifyPlannedAmount" xml:space="preserve">
     <value>Specify planned amount</value>
-  </data>
-  <data name="AddCategory_PlannedAmount" xml:space="preserve">
+  </data><data name="AddCategory_PlannedAmount" xml:space="preserve">
     <value>Planned amount</value>
-  </data>
-  <data name="AddCategory_SaveCategory" xml:space="preserve">
+  </data><data name="AddCategory_SaveCategory" xml:space="preserve">
     <value>Save category</value>
-  </data>
-  <data name="ThemeSettings_LightTheme" xml:space="preserve">
+  </data><data name="ThemeSettings_LightTheme" xml:space="preserve">
     <value>Light</value>
-  </data>
-  <data name="ThemeSettings_Dark" xml:space="preserve">
+  </data><data name="ThemeSettings_Dark" xml:space="preserve">
     <value>Dark</value>
-  </data>
-  <data name="ThemeSettings_System" xml:space="preserve">
+  </data><data name="ThemeSettings_System" xml:space="preserve">
     <value>System</value>
-  </data>
-  <data name="Languages_English" xml:space="preserve">
+  </data><data name="Languages_English" xml:space="preserve">
     <value>English</value>
-  </data>
-  <data name="Languages_Russian" xml:space="preserve">
+  </data><data name="Languages_Russian" xml:space="preserve">
     <value>Русский</value>
-  </data>
-  <data name="InfoAlert_ChangeLanguage_Title" xml:space="preserve">
+  </data><data name="InfoAlert_ChangeLanguage_Title" xml:space="preserve">
     <value>Warning</value>
-  </data>
-  <data name="InfoAlert_ChangeLanguage_Message" xml:space="preserve">
+  </data><data name="InfoAlert_ChangeLanguage_Message" xml:space="preserve">
     <value>To make the changes take effect, you need to restart the application.</value>
-  </data>
-  <data name="InfoAlert_ChangeLanguage_Ok" xml:space="preserve">
+  </data><data name="InfoAlert_ChangeLanguage_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="ErrorAlert_Title" xml:space="preserve">
+  </data><data name="ErrorAlert_Title" xml:space="preserve">
     <value>Error</value>
-  </data>
-  <data name="ErrorAlert_Ok" xml:space="preserve">
+  </data><data name="ErrorAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="ErrorAlert_Description" xml:space="preserve">
+  </data><data name="ErrorAlert_Description" xml:space="preserve">
     <value>An error occurred</value>
-  </data>
-  <data name="CommonError_GetCategoryInfo" xml:space="preserve">
+  </data><data name="CommonError_GetCategoryInfo" xml:space="preserve">
     <value>Cannot get category info</value>
-  </data>
-  <data name="CommonError_ShowFilteredTransactions" xml:space="preserve">
+  </data><data name="CommonError_ShowFilteredTransactions" xml:space="preserve">
     <value>Cannot show filtered transactions</value>
-  </data>
-  <data name="CommonError_OpenAddCategoryPage" xml:space="preserve">
+  </data><data name="CommonError_OpenAddCategoryPage" xml:space="preserve">
     <value>Cannot open category adding page</value>
-  </data>
-  <data name="CommonError_OpenEditTransactionPage" xml:space="preserve">
+  </data><data name="CommonError_OpenEditTransactionPage" xml:space="preserve">
     <value>Cannot open transaction edit page</value>
-  </data>
-  <data name="CommonError_InternalErrorTryAgain" xml:space="preserve">
+  </data><data name="CommonError_InternalErrorTryAgain" xml:space="preserve">
     <value>An internal error occurred. Try again</value>
-  </data>
-  <data name="CommonError_FindTransactionToDelete" xml:space="preserve">
+  </data><data name="CommonError_FindTransactionToDelete" xml:space="preserve">
     <value>Cannot find transaction to delete</value>
-  </data>
-  <data name="CommonError_PlannedAmountNumber" xml:space="preserve">
+  </data><data name="CommonError_PlannedAmountNumber" xml:space="preserve">
     <value>Planned amount must be a number</value>
-  </data>
-  <data name="CommonError_GetCurrentProfile" xml:space="preserve">
+  </data><data name="CommonError_GetCurrentProfile" xml:space="preserve">
     <value>Cannot get current profile</value>
-  </data>
-  <data name="CommonError_GetSettings" xml:space="preserve">
+  </data><data name="CommonError_GetSettings" xml:space="preserve">
     <value>Cannot find settings</value>
-  </data>
-  <data name="CommonError_BalanceNumber" xml:space="preserve">
+  </data><data name="CommonError_BalanceNumber" xml:space="preserve">
     <value>Balance must be a number</value>
-  </data>
-  <data name="AddTransaction_NoneCategory" xml:space="preserve">
+  </data><data name="AddTransaction_NoneCategory" xml:space="preserve">
     <value>None</value>
-  </data>
-  <data name="CommonError_AmountNumber" xml:space="preserve">
+  </data><data name="CommonError_AmountNumber" xml:space="preserve">
     <value>Amount must be a number</value>
-  </data>
-  <data name="CommonError_TransactionType" xml:space="preserve">
+  </data><data name="CommonError_TransactionType" xml:space="preserve">
     <value>Invalid transaction type</value>
-  </data>
-  <data name="Pages_Language" xml:space="preserve">
+  </data><data name="Pages_Language" xml:space="preserve">
     <value>Language</value>
-  </data>
-  <data name="Pages_Categories" xml:space="preserve">
+  </data><data name="Pages_Categories" xml:space="preserve">
     <value>Categories</value>
-  </data>
-  <data name="Pages_Theme" xml:space="preserve">
+  </data><data name="Pages_Theme" xml:space="preserve">
     <value>Theme</value>
-  </data>
-  <data name="Home_Categories" xml:space="preserve">
+  </data><data name="Home_Categories" xml:space="preserve">
     <value>Categories expenses</value>
-  </data>
-  <data name="AddTransaction_Main" xml:space="preserve">
+  </data><data name="AddTransaction_Main" xml:space="preserve">
     <value>Main</value>
-  </data>
-  <data name="AddTransaction_Secondary" xml:space="preserve">
+  </data><data name="AddTransaction_Secondary" xml:space="preserve">
     <value>Secondary</value>
-  </data>
-  <data name="AddTransaction_Saved" xml:space="preserve">
+  </data><data name="AddTransaction_Saved" xml:space="preserve">
     <value>Saved</value>
-  </data>
-  <data name="Transactions_Main" xml:space="preserve">
+  </data><data name="Transactions_Main" xml:space="preserve">
     <value>Main</value>
-  </data>
-  <data name="Transactions_Secondary" xml:space="preserve">
+  </data><data name="Transactions_Secondary" xml:space="preserve">
     <value>Secondary</value>
-  </data>
-  <data name="Transactions_Saved" xml:space="preserve">
+  </data><data name="Transactions_Saved" xml:space="preserve">
     <value>Saved</value>
-  </data>
-  <data name="Transactions_Income" xml:space="preserve">
+  </data><data name="Transactions_Income" xml:space="preserve">
     <value>Income</value>
-  </data>
-  <data name="CommonError_FindTransactionToEdit" xml:space="preserve">
+  </data><data name="CommonError_FindTransactionToEdit" xml:space="preserve">
     <value>Cannot find transaction to edit</value>
-  </data>
-  <data name="InfoAlert_FeatureNotAvailable_Message" xml:space="preserve">
+  </data><data name="InfoAlert_FeatureNotAvailable_Message" xml:space="preserve">
     <value>This feature is not available yet. We will implement it soon</value>
-  </data>
-  <data name="InfoAlert_FeatureNotAvailable_Title" xml:space="preserve">
+  </data><data name="InfoAlert_FeatureNotAvailable_Title" xml:space="preserve">
     <value>Not Available Yet</value>
-  </data>
-  <data name="InfoAlert_FeatureNotAvailable_Ok" xml:space="preserve">
+  </data><data name="InfoAlert_FeatureNotAvailable_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="CommonError_FindCategoryToDelete" xml:space="preserve">
+  </data><data name="CommonError_FindCategoryToDelete" xml:space="preserve">
     <value>Cannot find category to delete</value>
-  </data>
-  <data name="CommonError_FindCategoryToEdit" xml:space="preserve">
+  </data><data name="CommonError_FindCategoryToEdit" xml:space="preserve">
     <value>Cannot find category to edit</value>
-  </data>
-  <data name="Home_SavedAmounts" xml:space="preserve">
+  </data><data name="Home_SavedAmounts" xml:space="preserve">
     <value>Saved Amounts</value>
-  </data>
-  <data name="CommonError_OriginalCurrencyAmountNumber" xml:space="preserve">
+  </data><data name="CommonError_OriginalCurrencyAmountNumber" xml:space="preserve">
     <value>Amount in original currency must be a number</value>
-  </data>
-  <data name="AddTransaction_MultiCurrencyTransaction" xml:space="preserve">
+  </data><data name="AddTransaction_MultiCurrencyTransaction" xml:space="preserve">
     <value>Multicurrency Transaction</value>
-  </data>
-  <data name="AddTransaction_OriginalCurrencyAmount" xml:space="preserve">
+  </data><data name="AddTransaction_OriginalCurrencyAmount" xml:space="preserve">
     <value>Amount in the original currency</value>
-  </data>
-  <data name="AddTransaction_WithdrawSavedFunds" xml:space="preserve">
+  </data><data name="AddTransaction_WithdrawSavedFunds" xml:space="preserve">
     <value>Withdraw from Saved Funds</value>
-  </data>
-  <data name="AddTransaction_WithdrawAmount" xml:space="preserve">
+  </data><data name="AddTransaction_WithdrawAmount" xml:space="preserve">
     <value>Amount to withdraw</value>
-  </data>
-  <data name="Pages_Overview" xml:space="preserve">
+  </data><data name="Pages_Overview" xml:space="preserve">
     <value>Overview</value>
-  </data>
-  <data name="Overview_CategoriesExpenses" xml:space="preserve">
+  </data><data name="Overview_CategoriesExpenses" xml:space="preserve">
     <value>Expenses by Category</value>
-  </data>
-  <data name="Overview_SpendingTypes" xml:space="preserve">
+  </data><data name="Overview_SpendingTypes" xml:space="preserve">
     <value>Spending Types Expenses</value>
-  </data>
-  <data name="Overview_IncomeExpense" xml:space="preserve">
+  </data><data name="Overview_IncomeExpense" xml:space="preserve">
     <value>Income and Expenses</value>
-  </data>
-  <data name="Overview_CategoriesPlannedAndActual" xml:space="preserve">
+  </data><data name="Overview_CategoriesPlannedAndActual" xml:space="preserve">
     <value>Planned and Actual Expenses by Category</value>
-  </data>
-  <data name="Overview_DailyExpenses" xml:space="preserve">
+  </data><data name="Overview_DailyExpenses" xml:space="preserve">
     <value>Daily expenses</value>
-  </data>
-  <data name="Overview_WeeklyExpenses" xml:space="preserve">
+  </data><data name="Overview_WeeklyExpenses" xml:space="preserve">
     <value>Weekly Expenses</value>
-  </data>
-  <data name="OverView_SpendingType_Main" xml:space="preserve">
+  </data><data name="OverView_SpendingType_Main" xml:space="preserve">
     <value>Main</value>
-  </data>
-  <data name="Overview_SpendingType_Secondary" xml:space="preserve">
+  </data><data name="Overview_SpendingType_Secondary" xml:space="preserve">
     <value>Secondary</value>
-  </data>
-  <data name="Overview_SpendingType_Saved" xml:space="preserve">
+  </data><data name="Overview_SpendingType_Saved" xml:space="preserve">
     <value>Saved</value>
-  </data>
-  <data name="Overview_Income" xml:space="preserve">
+  </data><data name="Overview_Income" xml:space="preserve">
     <value>Income</value>
-  </data>
-  <data name="Overview_Expense" xml:space="preserve">
+  </data><data name="Overview_Expense" xml:space="preserve">
     <value>Expense</value>
-  </data>
-  <data name="Overview_ForMonth" xml:space="preserve">
+  </data><data name="Overview_ForMonth" xml:space="preserve">
     <value>For the current month</value>
-  </data>
-  <data name="Overview_ForThreeMonths" xml:space="preserve">
+  </data><data name="Overview_ForThreeMonths" xml:space="preserve">
     <value>For three months</value>
-  </data>
-  <data name="Overview_ForSixMonths" xml:space="preserve">
+  </data><data name="Overview_ForSixMonths" xml:space="preserve">
     <value>For six months</value>
-  </data>
-  <data name="Pages_Profiles" xml:space="preserve">
+  </data><data name="Pages_Profiles" xml:space="preserve">
     <value>Profiles</value>
-  </data>
-  <data name="CommonError_GetProfileById" xml:space="preserve">
+  </data><data name="CommonError_GetProfileById" xml:space="preserve">
     <value>Cannot find profile with specified ID</value>
-  </data>
-  <data name="ProfileSettings_ChangeAlert_Title" xml:space="preserve">
+  </data><data name="ProfileSettings_ChangeAlert_Title" xml:space="preserve">
     <value>Change Current Profile</value>
-  </data>
-  <data name="ProfileSettings_ChangeAlert_Desription" xml:space="preserve">
+  </data><data name="ProfileSettings_ChangeAlert_Desription" xml:space="preserve">
     <value>Are you sure you want to set profile "{0}" current?</value>
-  </data>
-  <data name="ProfileSettings_ChangeAlert_Ok" xml:space="preserve">
+  </data><data name="ProfileSettings_ChangeAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="ProfileSettings_ChangeAlert_Cancel" xml:space="preserve">
+  </data><data name="ProfileSettings_ChangeAlert_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Currencies_USD" xml:space="preserve">
+  </data><data name="Currencies_USD" xml:space="preserve">
     <value>United States Dollar</value>
-  </data>
-  <data name="Currencies_EUR" xml:space="preserve">
+  </data><data name="Currencies_EUR" xml:space="preserve">
     <value>Euro</value>
-  </data>
-  <data name="Currencies_GBP" xml:space="preserve">
+  </data><data name="Currencies_GBP" xml:space="preserve">
     <value>British Pound</value>
-  </data>
-  <data name="Currencies_JPY" xml:space="preserve">
+  </data><data name="Currencies_JPY" xml:space="preserve">
     <value>Japanese Yen</value>
-  </data>
-  <data name="Currencies_AUD" xml:space="preserve">
+  </data><data name="Currencies_AUD" xml:space="preserve">
     <value>Australian Dollar</value>
-  </data>
-  <data name="Currencies_CAD" xml:space="preserve">
+  </data><data name="Currencies_CAD" xml:space="preserve">
     <value>Canadian Dollar</value>
-  </data>
-  <data name="Currencies_CHF" xml:space="preserve">
+  </data><data name="Currencies_CHF" xml:space="preserve">
     <value>Swiss Franc</value>
-  </data>
-  <data name="Currencies_CNY" xml:space="preserve">
+  </data><data name="Currencies_CNY" xml:space="preserve">
     <value>Chinese Yuan</value>
-  </data>
-  <data name="Currencies_INR" xml:space="preserve">
+  </data><data name="Currencies_INR" xml:space="preserve">
     <value>Indian Rupee</value>
-  </data>
-  <data name="Currencies_RUB" xml:space="preserve">
+  </data><data name="Currencies_RUB" xml:space="preserve">
     <value>Russian Ruble</value>
-  </data>
-  <data name="Currencies_RSD" xml:space="preserve">
+  </data><data name="Currencies_RSD" xml:space="preserve">
     <value>Serbian Dinar</value>
-  </data>
-  <data name="Currencies_SEK" xml:space="preserve">
+  </data><data name="Currencies_SEK" xml:space="preserve">
     <value>Swedish Krona</value>
-  </data>
-  <data name="Currencies_NOK" xml:space="preserve">
+  </data><data name="Currencies_NOK" xml:space="preserve">
     <value>Norwegian Krone</value>
-  </data>
-  <data name="Currencies_DKK" xml:space="preserve">
+  </data><data name="Currencies_DKK" xml:space="preserve">
     <value>Danish Krone</value>
-  </data>
-  <data name="Currencies_HUF" xml:space="preserve">
+  </data><data name="Currencies_HUF" xml:space="preserve">
     <value>Hungarian Forint</value>
-  </data>
-  <data name="Currencies_PLN" xml:space="preserve">
+  </data><data name="Currencies_PLN" xml:space="preserve">
     <value>Polish Zloty</value>
-  </data>
-  <data name="Currencies_BGN" xml:space="preserve">
+  </data><data name="Currencies_BGN" xml:space="preserve">
     <value>Bulgarian Lev</value>
-  </data>
-  <data name="Currencies_CZK" xml:space="preserve">
+  </data><data name="Currencies_CZK" xml:space="preserve">
     <value>Czech Koruna</value>
-  </data>
-  <data name="Currencies_RON" xml:space="preserve">
+  </data><data name="Currencies_RON" xml:space="preserve">
     <value>Romanian Leu</value>
-  </data>
-  <data name="Currencies_MXN" xml:space="preserve">
+  </data><data name="Currencies_MXN" xml:space="preserve">
     <value>Mexican Peso</value>
-  </data>
-  <data name="Currencies_BRL" xml:space="preserve">
+  </data><data name="Currencies_BRL" xml:space="preserve">
     <value>Brazilian Real</value>
-  </data>
-  <data name="Currencies_CLP" xml:space="preserve">
+  </data><data name="Currencies_CLP" xml:space="preserve">
     <value>Chilean Peso</value>
-  </data>
-  <data name="Currencies_ARS" xml:space="preserve">
+  </data><data name="Currencies_ARS" xml:space="preserve">
     <value>Argentine Peso</value>
-  </data>
-  <data name="Currencies_COP" xml:space="preserve">
+  </data><data name="Currencies_COP" xml:space="preserve">
     <value>Colombian Peso</value>
-  </data>
-  <data name="Currencies_PYG" xml:space="preserve">
+  </data><data name="Currencies_PYG" xml:space="preserve">
     <value>Paraguayan Guarani</value>
-  </data>
-  <data name="Currencies_VEF" xml:space="preserve">
+  </data><data name="Currencies_VEF" xml:space="preserve">
     <value>Venezuelan Bolívar</value>
-  </data>
-  <data name="Currencies_KRW" xml:space="preserve">
+  </data><data name="Currencies_KRW" xml:space="preserve">
     <value>South Korean Won</value>
-  </data>
-  <data name="Currencies_THB" xml:space="preserve">
+  </data><data name="Currencies_THB" xml:space="preserve">
     <value>Thai Baht</value>
-  </data>
-  <data name="Currencies_PHP" xml:space="preserve">
+  </data><data name="Currencies_PHP" xml:space="preserve">
     <value>Philippine Peso</value>
-  </data>
-  <data name="Currencies_TWD" xml:space="preserve">
+  </data><data name="Currencies_TWD" xml:space="preserve">
     <value>Taiwan Dollar</value>
-  </data>
-  <data name="Currencies_HKD" xml:space="preserve">
+  </data><data name="Currencies_HKD" xml:space="preserve">
     <value>Hong Kong Dollar</value>
-  </data>
-  <data name="Currencies_IDR" xml:space="preserve">
+  </data><data name="Currencies_IDR" xml:space="preserve">
     <value>Indonesian Rupiah</value>
-  </data>
-  <data name="Currencies_VND" xml:space="preserve">
+  </data><data name="Currencies_VND" xml:space="preserve">
     <value>Vietnamese Dong</value>
-  </data>
-  <data name="Currencies_MYR" xml:space="preserve">
+  </data><data name="Currencies_MYR" xml:space="preserve">
     <value>Malaysian Ringgit</value>
-  </data>
-  <data name="Currencies_SGD" xml:space="preserve">
+  </data><data name="Currencies_SGD" xml:space="preserve">
     <value>Singapore Dollar</value>
-  </data>
-  <data name="Currencies_AED" xml:space="preserve">
+  </data><data name="Currencies_AED" xml:space="preserve">
     <value>UAE Dirham</value>
-  </data>
-  <data name="Currencies_ILS" xml:space="preserve">
+  </data><data name="Currencies_ILS" xml:space="preserve">
     <value>Israeli New Shekel</value>
-  </data>
-  <data name="Currencies_PKR" xml:space="preserve">
+  </data><data name="Currencies_PKR" xml:space="preserve">
     <value>Pakistani Rupee</value>
-  </data>
-  <data name="Currencies_BDT" xml:space="preserve">
+  </data><data name="Currencies_BDT" xml:space="preserve">
     <value>Bangladeshi Taka</value>
-  </data>
-  <data name="Currencies_ZAR" xml:space="preserve">
+  </data><data name="Currencies_ZAR" xml:space="preserve">
     <value>South African Rand</value>
-  </data>
-  <data name="Currencies_EGP" xml:space="preserve">
+  </data><data name="Currencies_EGP" xml:space="preserve">
     <value>Egyptian Pound</value>
-  </data>
-  <data name="Currencies_KES" xml:space="preserve">
+  </data><data name="Currencies_KES" xml:space="preserve">
     <value>Kenyan Shilling</value>
-  </data>
-  <data name="Currencies_NGN" xml:space="preserve">
+  </data><data name="Currencies_NGN" xml:space="preserve">
     <value>Nigerian Naira</value>
-  </data>
-  <data name="Currencies_GHS" xml:space="preserve">
+  </data><data name="Currencies_GHS" xml:space="preserve">
     <value>Ghanaian Cedi</value>
-  </data>
-  <data name="Currencies_NZD" xml:space="preserve">
+  </data><data name="Currencies_NZD" xml:space="preserve">
     <value>New Zealand Dollar</value>
-  </data>
-  <data name="Currencies_FJD" xml:space="preserve">
+  </data><data name="Currencies_FJD" xml:space="preserve">
     <value>Fiji Dollar</value>
-  </data>
-  <data name="Currencies_WST" xml:space="preserve">
+  </data><data name="Currencies_WST" xml:space="preserve">
     <value>Samoan Tala</value>
-  </data>
-  <data name="Currencies_TRY" xml:space="preserve">
+  </data><data name="Currencies_TRY" xml:space="preserve">
     <value>Turkish Lira</value>
-  </data>
-  <data name="Currencies_IQD" xml:space="preserve">
+  </data><data name="Currencies_IQD" xml:space="preserve">
     <value>Iraqi Dinar</value>
-  </data>
-  <data name="Currencies_OMR" xml:space="preserve">
+  </data><data name="Currencies_OMR" xml:space="preserve">
     <value>Omani Rial</value>
-  </data>
-  <data name="Currencies_SAR" xml:space="preserve">
+  </data><data name="Currencies_SAR" xml:space="preserve">
     <value>Saudi Riyal</value>
-  </data>
-  <data name="Currencies_KWD" xml:space="preserve">
+  </data><data name="Currencies_KWD" xml:space="preserve">
     <value>Kuwaiti Dinar</value>
-  </data>
-  <data name="Currencies_BTC" xml:space="preserve">
+  </data><data name="Currencies_BTC" xml:space="preserve">
     <value>Bitcoin</value>
-  </data>
-  <data name="Currencies_ETH" xml:space="preserve">
+  </data><data name="Currencies_ETH" xml:space="preserve">
     <value>Ether</value>
-  </data>
-  <data name="Settings_AboutApplication" xml:space="preserve">
+  </data><data name="Currencies_XNO" xml:space="preserve">
+    <value>Nano</value>
+  </data><data name="Settings_AboutApplication" xml:space="preserve">
     <value>About</value>
-  </data>
-  <data name="Settings_Version" xml:space="preserve">
+  </data><data name="Settings_Version" xml:space="preserve">
     <value>Version</value>
-  </data>
-  <data name="Settings_GitHub" xml:space="preserve">
+  </data><data name="Settings_GitHub" xml:space="preserve">
     <value>GitHub</value>
-  </data>
-  <data name="CategoriesSettings_DeleteAlert_Title" xml:space="preserve">
+  </data><data name="CategoriesSettings_DeleteAlert_Title" xml:space="preserve">
     <value>Delete Category</value>
-  </data>
-  <data name="CategoriesSettings_DeleteAlert_Ok" xml:space="preserve">
+  </data><data name="CategoriesSettings_DeleteAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="CategoriesSettings_DeleteAlert_Cancel" xml:space="preserve">
+  </data><data name="CategoriesSettings_DeleteAlert_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="CategoriesSettings_DeleteAlert_Description" xml:space="preserve">
+  </data><data name="CategoriesSettings_DeleteAlert_Description" xml:space="preserve">
     <value>Are you sure you want to delete category "{0}"?</value>
-  </data>
-  <data name="Transactions_DeleteAlert_Cancel" xml:space="preserve">
+  </data><data name="Transactions_DeleteAlert_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Transactions_DeleteAlert_Ok" xml:space="preserve">
+  </data><data name="Transactions_DeleteAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="Transactions_DeleteAlert_Title" xml:space="preserve">
+  </data><data name="Transactions_DeleteAlert_Title" xml:space="preserve">
     <value>Delete Transaction</value>
-  </data>
-  <data name="Transactions_DeleteAlert_Description" xml:space="preserve">
+  </data><data name="Transactions_DeleteAlert_Description" xml:space="preserve">
     <value>Are you sure you want to delete transaction "{0}"?</value>
-  </data>
-  <data name="Transactions_EditNotInPeriodAlert_Cancel" xml:space="preserve">
+  </data><data name="Transactions_EditNotInPeriodAlert_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Transactions_EditNotInPeriodAlert_Ok" xml:space="preserve">
+  </data><data name="Transactions_EditNotInPeriodAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="Transactions_EditNotInPeriodAlert_Description" xml:space="preserve">
+  </data><data name="Transactions_EditNotInPeriodAlert_Description" xml:space="preserve">
     <value>Are you sure you want to edit transaction "{0}"? It is not in the current profile period and does not affect on profile calculation.</value>
-  </data>
-  <data name="Transactions_EditNotInPeriodAlert_Title" xml:space="preserve">
+  </data><data name="Transactions_EditNotInPeriodAlert_Title" xml:space="preserve">
     <value>Transaction is not in Profile Period</value>
-  </data>
-  <data name="ProfileSettings_DeleteAlert_Cancel" xml:space="preserve">
+  </data><data name="ProfileSettings_DeleteAlert_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="ProfileSettings_DeleteAlert_Ok" xml:space="preserve">
+  </data><data name="ProfileSettings_DeleteAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="ProfileSettings_DeleteAlert_Description" xml:space="preserve">
+  </data><data name="ProfileSettings_DeleteAlert_Description" xml:space="preserve">
     <value>Are you sure you want to delete profile "{0}"? All the profile's categories and transactions will be deleted too.</value>
-  </data>
-  <data name="ProfileSettings_DeleteAlert_Title" xml:space="preserve">
+  </data><data name="ProfileSettings_DeleteAlert_Title" xml:space="preserve">
     <value>Delete Profile</value>
-  </data>
-  <data name="ProfileSettings_LastProfileErrorAlert_Title" xml:space="preserve">
+  </data><data name="ProfileSettings_LastProfileErrorAlert_Title" xml:space="preserve">
     <value>Last Profile</value>
-  </data>
-  <data name="ProfileSettings_LastProfileErrorAlert_Description" xml:space="preserve">
+  </data><data name="ProfileSettings_LastProfileErrorAlert_Description" xml:space="preserve">
     <value>Profile "{0}" is the last profile and you cannot delete it.</value>
-  </data>
-  <data name="ProfileSettings_LastProfileErrorAlert_Ok" xml:space="preserve">
+  </data><data name="ProfileSettings_LastProfileErrorAlert_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="Transactions_Filters" xml:space="preserve">
+  </data><data name="Transactions_Filters" xml:space="preserve">
     <value>Filters</value>
-  </data>
-  <data name="Pages_TransactionsFilters" xml:space="preserve">
+  </data><data name="Pages_TransactionsFilters" xml:space="preserve">
     <value>Transactions Filters</value>
-  </data>
-  <data name="CommonError_OpenTransactionsFiltersPage" xml:space="preserve">
+  </data><data name="CommonError_OpenTransactionsFiltersPage" xml:space="preserve">
     <value>Cannot open transactions filters page</value>
-  </data>
-  <data name="TransactionsFilters_ApplyFilters" xml:space="preserve">
+  </data><data name="TransactionsFilters_ApplyFilters" xml:space="preserve">
     <value>Apply Filters</value>
-  </data>
-  <data name="TransactionsFilters_StartDate" xml:space="preserve">
+  </data><data name="TransactionsFilters_StartDate" xml:space="preserve">
     <value>Date from</value>
-  </data>
-  <data name="TransactionsFilters_EndDate" xml:space="preserve">
+  </data><data name="TransactionsFilters_EndDate" xml:space="preserve">
     <value>Date to</value>
-  </data>
-  <data name="TransactionsFilters_SpendingType" xml:space="preserve">
+  </data><data name="TransactionsFilters_SpendingType" xml:space="preserve">
     <value>Spending type</value>
-  </data>
-  <data name="TransactionsFilters_SearchByCurrency" xml:space="preserve">
+  </data><data name="TransactionsFilters_SearchByCurrency" xml:space="preserve">
     <value>Search by currency</value>
-  </data>
-  <data name="TransactionsFilters_TransactionType" xml:space="preserve">
+  </data><data name="TransactionsFilters_TransactionType" xml:space="preserve">
     <value>Transaction type</value>
-  </data>
-  <data name="TransactionsFilters_Category" xml:space="preserve">
+  </data><data name="TransactionsFilters_Category" xml:space="preserve">
     <value>Category</value>
-  </data>
-  <data name="TransactionsFilters_Description" xml:space="preserve">
+  </data><data name="TransactionsFilters_Description" xml:space="preserve">
     <value>Description</value>
-  </data>
-  <data name="TransactionsFilters_SearchByAmount" xml:space="preserve">
+  </data><data name="TransactionsFilters_SearchByAmount" xml:space="preserve">
     <value>Search by amount</value>
-  </data>
-  <data name="TransactionsFilters_LessThan" xml:space="preserve">
+  </data><data name="TransactionsFilters_LessThan" xml:space="preserve">
     <value>Less than</value>
-  </data>
-  <data name="TransactionsFilters_GreaterThan" xml:space="preserve">
+  </data><data name="TransactionsFilters_GreaterThan" xml:space="preserve">
     <value>Greater than</value>
-  </data>
-  <data name="TransactionsFilters_AmountToSearch" xml:space="preserve">
+  </data><data name="TransactionsFilters_AmountToSearch" xml:space="preserve">
     <value>Amount</value>
-  </data>
-  <data name="TransactionsFilters_Currency" xml:space="preserve">
+  </data><data name="TransactionsFilters_Currency" xml:space="preserve">
     <value>Currency</value>
-  </data>
-  <data name="TransactionsFilters_Pickers_Any" xml:space="preserve">
+  </data><data name="TransactionsFilters_Pickers_Any" xml:space="preserve">
     <value>Any</value>
-  </data>
-  <data name="TransactionsFilters_ResetFilters" xml:space="preserve">
+  </data><data name="TransactionsFilters_ResetFilters" xml:space="preserve">
     <value>Reset filters</value>
-  </data>
-  <data name="Transactions_Expense" xml:space="preserve">
+  </data><data name="Transactions_Expense" xml:space="preserve">
     <value>Expense</value>
-  </data>
-  <data name="Languages_French" xml:space="preserve">
+  </data><data name="Languages_French" xml:space="preserve">
     <value>Français</value>
     <comment>Français</comment>
-  </data>
-  <data name="Languages_Spanish" xml:space="preserve">
+  </data><data name="Languages_Spanish" xml:space="preserve">
     <value>Español</value>
-  </data>
-  <data name="Languages_SerbianCyrillic" xml:space="preserve">
+  </data><data name="Languages_SerbianCyrillic" xml:space="preserve">
     <value>Српски (ћирилица)</value>
-  </data>
-  <data name="Languages_SerbianLatin" xml:space="preserve">
+  </data><data name="Languages_SerbianLatin" xml:space="preserve">
     <value>Srpski (latinica)</value>
-  </data>
-  <data name="Transactions_NoTransactions" xml:space="preserve">
+  </data><data name="Transactions_NoTransactions" xml:space="preserve">
     <value>No transactions were found for the specified filters</value>
-  </data>
-  <data name="Languages_German" xml:space="preserve">
+  </data><data name="Languages_German" xml:space="preserve">
     <value>Deutsch</value>
-  </data>
-  <data name="CommonError_OpenOverviewFiltersPage" xml:space="preserve">
+  </data><data name="CommonError_OpenOverviewFiltersPage" xml:space="preserve">
     <value>Cannot open overview filters page</value>
-  </data>
-  <data name="Overview_Filters" xml:space="preserve">
+  </data><data name="Overview_Filters" xml:space="preserve">
     <value>Filters</value>
-  </data>
-  <data name="Pages_OverviewFilters" xml:space="preserve">
+  </data><data name="Pages_OverviewFilters" xml:space="preserve">
     <value>Filters</value>
-  </data>
-  <data name="OverviewFilters_StartDate" xml:space="preserve">
+  </data><data name="OverviewFilters_StartDate" xml:space="preserve">
     <value>Date from</value>
-  </data>
-  <data name="OverviewFilters_EndDate" xml:space="preserve">
+  </data><data name="OverviewFilters_EndDate" xml:space="preserve">
     <value>Date to</value>
-  </data>
-  <data name="Home_StartNewPeriod" xml:space="preserve">
+  </data><data name="Home_StartNewPeriod" xml:space="preserve">
     <value>Start new period</value>
-  </data>
-  <data name="StartNewPeriod_StartNewPeriod" xml:space="preserve">
+  </data><data name="StartNewPeriod_StartNewPeriod" xml:space="preserve">
     <value>Start new period</value>
-  </data>
-  <data name="StartNewPeriod_NewPeriod" xml:space="preserve">
+  </data><data name="StartNewPeriod_NewPeriod" xml:space="preserve">
     <value>New Period</value>
-  </data>
-  <data name="CommonError_OpenNewPeriodPage" xml:space="preserve">
+  </data><data name="CommonError_OpenNewPeriodPage" xml:space="preserve">
     <value>Cannot open new period page</value>
-  </data>
-  <data name="StartNewPeriod_DateFrom" xml:space="preserve">
+  </data><data name="StartNewPeriod_DateFrom" xml:space="preserve">
     <value>Date from</value>
-  </data>
-  <data name="StartNewPeriod_DateTo" xml:space="preserve">
+  </data><data name="StartNewPeriod_DateTo" xml:space="preserve">
     <value>Date to</value>
-  </data>
-  <data name="Auth_Welcome" xml:space="preserve">
+  </data><data name="Auth_Welcome" xml:space="preserve">
       <value>Welcome to the Profitocracy</value>
-  </data>
-  <data name="Settings_Authentication" xml:space="preserve">
+  </data><data name="Settings_Authentication" xml:space="preserve">
       <value>Authentication</value>
-  </data>
-  <data name="Auth_InvalidPasswordAlert_Title" xml:space="preserve">
+  </data><data name="Auth_InvalidPasswordAlert_Title" xml:space="preserve">
       <value>Authentication failed</value>
-  </data>
-  <data name="Auth_InvalidPasswordAlert_Ok" xml:space="preserve">
+  </data><data name="Auth_InvalidPasswordAlert_Ok" xml:space="preserve">
       <value>Try again</value>
-  </data>
-  <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
+  </data><data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>The password is invalid</value>
-  </data>
-  <data name="Pages_Authentication" xml:space="preserve">
+  </data><data name="Pages_Authentication" xml:space="preserve">
       <value>Authentication</value>
-  </data>
-  <data name="AuthSettings_Enabled" xml:space="preserve">
+  </data><data name="AuthSettings_Enabled" xml:space="preserve">
       <value>Enabled</value>
-  </data>
-  <data name="AuthSettings_UseBiometrics" xml:space="preserve">
+  </data><data name="AuthSettings_UseBiometrics" xml:space="preserve">
       <value>Biometrics (FaceID, Fingerprint)</value>
-  </data>
-  <data name="AuthSettings_PassCode" xml:space="preserve">
+  </data><data name="AuthSettings_PassCode" xml:space="preserve">
       <value>Pass code</value>
-  </data>
-  <data name="AuthSettings_Save" xml:space="preserve">
+  </data><data name="AuthSettings_Save" xml:space="preserve">
       <value>Save settings</value>
+  </data><data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
+      <value>Use 4 or 6 digits</value>
   </data>
-  <data name="AuthSettings_Error_PassCodeFormat" xml:space="preserve">
-      <value>Pass code should contain only 4 digits</value>
+  <data name="AuthSettings_Next" xml:space="preserve">
+      <value>Next</value>
   </data>
-  <data name="AuthSettings_SavedAlert_Title" xml:space="preserve">
+  <data name="AuthSettings_CreatePin" xml:space="preserve">
+      <value>Create PIN</value>
+  </data>
+  <data name="AuthSettings_ChangePin" xml:space="preserve">
+      <value>Change PIN</value>
+  </data>
+  <data name="AuthSettings_ConfirmPin" xml:space="preserve">
+      <value>Confirm PIN</value>
+  </data><data name="AuthSettings_PinMismatch" xml:space="preserve">
+      <value>PINs don’t match</value>
+  </data><data name="AuthSettings_SavedAlert_Title" xml:space="preserve">
       <value>Success</value>
-  </data>
-  <data name="AuthSettings_SavedAlert_Description" xml:space="preserve">
+  </data><data name="AuthSettings_SavedAlert_Description" xml:space="preserve">
       <value>Authentication settings has been saved successfully.</value>
-  </data>
-  <data name="AuthSettings_SavedAlert_Ok" xml:space="preserve">
+  </data><data name="AuthSettings_SavedAlert_Ok" xml:space="preserve">
       <value>OK</value>
-  </data>
-  <data name="AuthSettings_BiometricNotSupported" xml:space="preserve">
+  </data><data name="AuthSettings_BiometricNotSupported" xml:space="preserve">
       <value>Biometric is not supported on your device</value>
-  </data>
-  <data name="Auth_Biometric_Title" xml:space="preserve">
+  </data><data name="Auth_Biometric_Title" xml:space="preserve">
       <value>Authentication</value>
-  </data>
-  <data name="Auth_Biometric_Description" xml:space="preserve">
+  </data><data name="Auth_Biometric_Description" xml:space="preserve">
       <value>Let's use biometric to authenticate you</value>
-  </data>
-  <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Authentication failed</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
+  </data><data name="Auth_Biometric_NegativeText" xml:space="preserve">
+      <value>Use PIN</value>
+  </data><data name="Auth_Biometric_Subtitle" xml:space="preserve">
       <value>Using biometric for authentication</value>
-  </data>
-  <data name="Auth_InvalidBiometricAlert_Description" xml:space="preserve">
+  </data><data name="Auth_InvalidBiometricAlert_Description" xml:space="preserve">
       <value>Biometric authentication failed</value>
-  </data>
-  <data name="Auth_InvalidBiometricAlert_Title" xml:space="preserve">
+  </data><data name="Auth_InvalidBiometricAlert_Title" xml:space="preserve">
       <value>Authentication failed</value>
-  </data>
-  <data name="Auth_InvalidBiometricAlert_Ok" xml:space="preserve">
+  </data><data name="Auth_InvalidBiometricAlert_Ok" xml:space="preserve">
       <value>OK</value>
-  </data>
-  <data name="Settings_RateTheApp" xml:space="preserve">
+  </data><data name="Settings_RateTheApp" xml:space="preserve">
       <value>Rate the app</value>
-  </data>
-  <data name="Settings_ImportExport" xml:space="preserve">
+  </data><data name="Settings_ImportExport" xml:space="preserve">
       <value>Import/Export</value>
-  </data>
-  <data name="ImportExport_Import" xml:space="preserve">
+  </data><data name="ImportExport_Import" xml:space="preserve">
       <value>Import</value>
-  </data>
-  <data name="ImportExport_Export" xml:space="preserve">
+  </data><data name="ImportExport_Export" xml:space="preserve">
       <value>Export</value>
-  </data>
-  <data name="Pages_ImportExport" xml:space="preserve">
+  </data><data name="Pages_ImportExport" xml:space="preserve">
       <value>Import/Export</value>
-  </data>
-  <data name="ImportExport_ExportProfiles" xml:space="preserve">
+  </data><data name="ImportExport_ExportProfiles" xml:space="preserve">
       <value>Export profiles</value>
-  </data>
-  <data name="ImportExport_ExportCategories" xml:space="preserve">
+  </data><data name="ImportExport_ExportCategories" xml:space="preserve">
       <value>Export categories</value>
-  </data>
-  <data name="ImportExport_ExportTransactions" xml:space="preserve">
+  </data><data name="ImportExport_ExportTransactions" xml:space="preserve">
       <value>Export transactions</value>
-  </data>
-  <data name="ImportExport_ChooseFile" xml:space="preserve">
+  </data><data name="ImportExport_ChooseFile" xml:space="preserve">
       <value>Select a file</value>
-  </data>
-  <data name="ImportExport_ExportFile" xml:space="preserve">
+  </data><data name="ImportExport_ExportFile" xml:space="preserve">
       <value>Export to a file</value>
-  </data>
-  <data name="CommonError_ExportDataIsEmpty" xml:space="preserve">
+  </data><data name="CommonError_ExportDataIsEmpty" xml:space="preserve">
       <value>There is no data to export</value>
-  </data>
-  <data name="CommonError_NoDataToImport" xml:space="preserve">
+  </data><data name="CommonError_NoDataToImport" xml:space="preserve">
       <value>There is no data to import</value>
-  </data>
-  <data name="CommonError_WrongFileExtension" xml:space="preserve">
+  </data><data name="CommonError_WrongFileExtension" xml:space="preserve">
       <value>Unsupported file type</value>
-  </data>
-  <data name="ImportExport_SelectBackupFile" xml:space="preserve">
+  </data><data name="ImportExport_SelectBackupFile" xml:space="preserve">
       <value>Select a Profitocracy backup file</value>
-  </data>
-  <data name="AuthSettings_General" xml:space="preserve">
+  </data><data name="AuthSettings_General" xml:space="preserve">
       <value>General</value>
-  </data>
-  <data name="AuthSettings_Authentication" xml:space="preserve">
+  </data><data name="AuthSettings_Authentication" xml:space="preserve">
       <value>Authentication</value>
-  </data>
-  <data name="ImportExport_SuccessImportAlert_Description" xml:space="preserve">
+  </data><data name="ImportExport_SuccessImportAlert_Description" xml:space="preserve">
       <value>Data was successfully imported</value>
-  </data>
-  <data name="ImportExport_SuccessExportAlert_Description" xml:space="preserve">
+  </data><data name="ImportExport_SuccessExportAlert_Description" xml:space="preserve">
       <value>Data was successfully exported</value>
-  </data>
-  <data name="ImportExport_SuccessExportAlert_Title" xml:space="preserve">
+  </data><data name="ImportExport_SuccessExportAlert_Title" xml:space="preserve">
       <value>Success</value>
-  </data>
-  <data name="ImportExport_SuccessExportAlert_Ok" xml:space="preserve">
+  </data><data name="ImportExport_SuccessExportAlert_Ok" xml:space="preserve">
       <value>OK</value>
-  </data>
-  <data name="ImportExport_SuccessImportAlert_Ok" xml:space="preserve">
+  </data><data name="ImportExport_SuccessImportAlert_Ok" xml:space="preserve">
       <value>OK</value>
-  </data>
-  <data name="ImportExport_SuccessImportAlert_Title" xml:space="preserve">
+  </data><data name="ImportExport_SuccessImportAlert_Title" xml:space="preserve">
       <value>Success</value>
-  </data>
-  <data name="AddTransaction_RecurringTransactionInterval" xml:space="preserve">
+  </data><data name="AddTransaction_RecurringTransactionInterval" xml:space="preserve">
     <value>Recurring Transaction interval</value>
-  </data>
-  <data name="TransactionsFilters_RecurringTransactionInterval" xml:space="preserve">
+  </data><data name="TransactionsFilters_RecurringTransactionInterval" xml:space="preserve">
     <value>Recurring Transaction interval</value>
-  </data>
-  <data name="RecurringTransactionInterval_None" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_None" xml:space="preserve">
     <value>None</value>
-  </data>
-  <data name="RecurringTransactionInterval_Daily" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_Daily" xml:space="preserve">
     <value>Daily</value>
-  </data>
-  <data name="RecurringTransactionInterval_Weekly" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_Weekly" xml:space="preserve">
     <value>Weekly</value>
-  </data>
-  <data name="RecurringTransactionInterval_Monthly" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_Monthly" xml:space="preserve">
     <value>Monthly</value>
-  </data>
-  <data name="AddTransaction_RecurringTransaction" xml:space="preserve">
+  </data><data name="AddTransaction_RecurringTransaction" xml:space="preserve">
     <value>Recurring Transaction</value>
-  </data>
-  <data name="TransactionsFilters_RecurringTransactionInterval_Any" xml:space="preserve">
+  </data><data name="TransactionsFilters_RecurringTransactionInterval_Any" xml:space="preserve">
     <value>Any</value>
-  </data>
-  <data name="RecurringTransactionInterval_Quarterly" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_Quarterly" xml:space="preserve">
     <value>Quarterly</value>
-  </data>
-  <data name="RecurringTransactionInterval_EverySixMonths" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_EverySixMonths" xml:space="preserve">
     <value>Every six months</value>
-  </data>
-  <data name="RecurringTransactionInterval_Annually" xml:space="preserve">
+  </data><data name="RecurringTransactionInterval_Annually" xml:space="preserve">
     <value>Annually</value>
-  </data>
-  <data name="RecurringTransactionWorker_CreateTransactionsForRecurred_Title" xml:space="preserve">
+  </data><data name="RecurringTransactionWorker_CreateTransactionsForRecurred_Title" xml:space="preserve">
     <value>Recurring Transaction</value>
-  </data>
-  <data name="RecurringTransactionWorker_CreateTransactionsForRecurred_Description" xml:space="preserve">
+  </data><data name="RecurringTransactionWorker_CreateTransactionsForRecurred_Description" xml:space="preserve">
     <value>{0} transactions were created in the background</value>
-  </data>
-  <data name="EditProfile_CurrencyAndBalanceCannotBeChanged" xml:space="preserve">
+  </data><data name="EditProfile_CurrencyAndBalanceCannotBeChanged" xml:space="preserve">
       <value>The profile's currency and balance cannot be changed after creation. To make changes, please create a new profile instead.</value>
-  </data>
-  <data name="Settings_Notifications" xml:space="preserve">
+  </data><data name="Settings_Notifications" xml:space="preserve">
       <value>Notifications</value>
-  </data>
-  <data name="NotificationsSettings_Enabled" xml:space="preserve">
+  </data><data name="NotificationsSettings_Enabled" xml:space="preserve">
       <value>Enabled</value>
-  </data>
-  <data name="NotificationsSettings_AddTransactionReminderEnabled" xml:space="preserve">
+  </data><data name="NotificationsSettings_AddTransactionReminderEnabled" xml:space="preserve">
       <value>Transaction reminder</value>
-  </data>
-  <data name="NotificationsSettings_AddTransactionReminderTime" xml:space="preserve">
+  </data><data name="NotificationsSettings_AddTransactionReminderTime" xml:space="preserve">
       <value>Reminder time</value>
-  </data>
-  <data name="NotificationsSettings_Save" xml:space="preserve">
+  </data><data name="NotificationsSettings_Save" xml:space="preserve">
       <value>Save</value>
-  </data>
-  <data name="Notifications_AddTransactionReminder_Title" xml:space="preserve">
+  </data><data name="Notifications_AddTransactionReminder_Title" xml:space="preserve">
     <value>Don't Forget to Log Today's Expenses!</value>
-  </data>
-  <data name="Notifications_AddTransactionReminder_Description" xml:space="preserve">
+  </data><data name="Notifications_AddTransactionReminder_Description" xml:space="preserve">
       <value>Keep your budget on track - add your transactions for today before the day ends!</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Success_Title" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Success_Title" xml:space="preserve">
     <value>Success</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Success_Description" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Success_Description" xml:space="preserve">
     <value>Settings has been successfully saved</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Success_Ok" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Success_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotSupported_Title" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotSupported_Title" xml:space="preserve">
     <value>Not supported</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotPermitted_Title" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotPermitted_Title" xml:space="preserve">
     <value>Not permitted</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Failed_Title" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Failed_Title" xml:space="preserve">
     <value>Failed</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotSupported_Description" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotSupported_Description" xml:space="preserve">
     <value>This device does not support notifications</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotPermitted_Description" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotPermitted_Description" xml:space="preserve">
     <value>Notifications are not permitted</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Failed_Description" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Failed_Description" xml:space="preserve">
     <value>An attempt to register a notification failed</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotSupported_Ok" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotSupported_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_NotPermitted_Ok" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_NotPermitted_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="NotificationSettings_SavedAlert_Failed_Ok" xml:space="preserve">
+  </data><data name="NotificationSettings_SavedAlert_Failed_Ok" xml:space="preserve">
     <value>OK</value>
-  </data>
-  <data name="Pages_Transactions_All" xml:space="preserve">
+  </data><data name="Pages_Transactions_All" xml:space="preserve">
       <value>All</value>
-  </data>
-  <data name="Pages_Transactions_Recurring" xml:space="preserve">
+  </data><data name="Pages_Transactions_Recurring" xml:space="preserve">
       <value>Recurring</value>
-  </data>
-  <data name="NotificationsSettings_General" xml:space="preserve">
+  </data><data name="NotificationsSettings_General" xml:space="preserve">
       <value>General</value>
-  </data>
-  <data name="NotificationsSettings_Reminder" xml:space="preserve">
+  </data><data name="NotificationsSettings_Reminder" xml:space="preserve">
       <value>Reminders</value>
-  </data>
-  <data name="Pages_Activity" xml:space="preserve">
+  </data><data name="Pages_Activity" xml:space="preserve">
     <value>Activity</value>
-  </data>
-  <data name="Pages_Insights" xml:space="preserve">
+  </data><data name="Pages_Insights" xml:space="preserve">
     <value>Insights</value>
-  </data>
-  <data name="Common_Today" xml:space="preserve">
+  </data><data name="Common_Today" xml:space="preserve">
     <value>Today</value>
-  </data>
-  <data name="Common_Yesterday" xml:space="preserve">
+  </data><data name="Common_Yesterday" xml:space="preserve">
     <value>Yesterday</value>
-  </data>
-  <data name="Common_NeedsWord" xml:space="preserve">
+  </data><data name="Common_NeedsWord" xml:space="preserve">
     <value>needs</value>
-  </data>
-  <data name="Common_WantsWord" xml:space="preserve">
+  </data><data name="Common_WantsWord" xml:space="preserve">
     <value>wants</value>
-  </data>
-  <data name="Common_SavingsWord" xml:space="preserve">
+  </data><data name="Common_SavingsWord" xml:space="preserve">
     <value>savings</value>
-  </data>
-  <data name="Common_Needs" xml:space="preserve">
+  </data><data name="Common_Needs" xml:space="preserve">
     <value>Needs</value>
-  </data>
-  <data name="Common_Wants" xml:space="preserve">
+  </data><data name="Common_Wants" xml:space="preserve">
     <value>Wants</value>
-  </data>
-  <data name="Common_Savings" xml:space="preserve">
+  </data><data name="Common_Savings" xml:space="preserve">
     <value>Savings</value>
-  </data>
-  <data name="Common_Left" xml:space="preserve">
+  </data><data name="Common_Left" xml:space="preserve">
     <value>left</value>
-  </data>
-  <data name="Common_Over" xml:space="preserve">
+  </data><data name="Common_Over" xml:space="preserve">
     <value>over</value>
-  </data>
-  <data name="Common_NoLimit" xml:space="preserve">
+  </data><data name="Common_NoLimit" xml:space="preserve">
     <value>No limit</value>
-  </data>
-  <data name="Home_LeftThisMonth" xml:space="preserve">
+  </data><data name="Home_LeftThisMonth" xml:space="preserve">
     <value>Left this month</value>
-  </data>
-  <data name="Home_LeftThisPeriod" xml:space="preserve">
+  </data><data name="Home_LeftThisPeriod" xml:space="preserve">
     <value>Left this period</value>
-  </data>
-  <data name="Home_DaysToGo" xml:space="preserve">
+  </data><data name="Home_DaysToGo" xml:space="preserve">
     <value>{0} days to go</value>
-  </data>
-  <data name="Home_LastDay" xml:space="preserve">
+  </data><data name="Home_LastDay" xml:space="preserve">
     <value>Last day</value>
-  </data>
-  <data name="Home_UsedOfIncome" xml:space="preserve">
+  </data><data name="Home_UsedOfIncome" xml:space="preserve">
     <value>{0} used of {1} income</value>
-  </data>
-  <data name="Home_LeftOf" xml:space="preserve">
+  </data><data name="Home_LeftOf" xml:space="preserve">
     <value>left of {0}</value>
-  </data>
-  <data name="Home_IfYouStopHere" xml:space="preserve">
+  </data><data name="Home_IfYouStopHere" xml:space="preserve">
     <value>if you stop here</value>
-  </data>
-  <data name="Home_SpreadHint" xml:space="preserve">
+  </data><data name="Home_SpreadHint" xml:space="preserve">
     <value>Whatever you don’t spend today is spread across the rest of {0}.</value>
-  </data>
-  <data name="Home_OverLimitTitle" xml:space="preserve">
+  </data><data name="Home_OverLimitTitle" xml:space="preserve">
     <value>{0} is {1} over its limit</value>
-  </data>
-  <data name="Home_OverLimitDetail" xml:space="preserve">
+  </data><data name="Home_OverLimitDetail" xml:space="preserve">
     <value>{0} spent of {1}</value>
-  </data>
-  <data name="Home_BudgetSplit" xml:space="preserve">
+  </data><data name="Home_BudgetSplit" xml:space="preserve">
     <value>Budget split</value>
-  </data>
-  <data name="Home_BudgetSplitCaption" xml:space="preserve">
+  </data><data name="Home_BudgetSplitCaption" xml:space="preserve">
     <value>50 / 30 / 20 of income</value>
-  </data>
-  <data name="Home_TypeBudget" xml:space="preserve">
+  </data><data name="Home_TypeBudget" xml:space="preserve">
     <value>{0} · {1} budget</value>
-  </data>
-  <data name="Home_AmountLeft" xml:space="preserve">
+  </data><data name="Home_AmountLeft" xml:space="preserve">
     <value>{0} left</value>
-  </data>
-  <data name="Home_AmountOver" xml:space="preserve">
+  </data><data name="Home_AmountOver" xml:space="preserve">
     <value>{0} over</value>
-  </data>
-  <data name="Home_ToGoal" xml:space="preserve">
+  </data><data name="Home_ToGoal" xml:space="preserve">
     <value>{0} to goal</value>
-  </data>
-  <data name="Home_GoalReached" xml:space="preserve">
+  </data><data name="Home_GoalReached" xml:space="preserve">
     <value>Goal reached</value>
-  </data>
-  <data name="Home_EditLimits" xml:space="preserve">
+  </data><data name="Home_EditLimits" xml:space="preserve">
     <value>Edit limits</value>
-  </data>
-  <data name="Home_CategoryOf" xml:space="preserve">
+  </data><data name="Home_CategoryOf" xml:space="preserve">
     <value>{0} of {1}</value>
-  </data>
-  <data name="Home_CategorySpent" xml:space="preserve">
+  </data><data name="Home_CategorySpent" xml:space="preserve">
     <value>{0} spent</value>
-  </data>
-  <data name="Home_Recent" xml:space="preserve">
+  </data><data name="Home_Recent" xml:space="preserve">
     <value>Recent</value>
-  </data>
-  <data name="Home_SeeAll" xml:space="preserve">
+  </data><data name="Home_SeeAll" xml:space="preserve">
     <value>See all</value>
-  </data>
-  <data name="Home_NoRecent" xml:space="preserve">
+  </data><data name="Home_NoRecent" xml:space="preserve">
     <value>Nothing spent or earned in this period yet.</value>
-  </data>
-  <data name="Home_EmptyMonthText" xml:space="preserve">
+  </data><data name="Home_EmptyMonthText" xml:space="preserve">
     <value>Add {0}’s income first. Profitocracy splits it 50/30/20 and works out how much you can spend each day.</value>
-  </data>
-  <data name="Home_AddIncome" xml:space="preserve">
+  </data><data name="Home_AddIncome" xml:space="preserve">
     <value>Add income</value>
-  </data>
-  <data name="Home_NoCategoriesTitle" xml:space="preserve">
+  </data><data name="Home_NoCategoriesTitle" xml:space="preserve">
     <value>No categories in this profile</value>
-  </data>
-  <data name="Home_NoCategoriesText" xml:space="preserve">
+  </data><data name="Home_NoCategoriesText" xml:space="preserve">
     <value>Categories cap things like food or transport inside the 50/30/20 split.</value>
-  </data>
-  <data name="Home_CreateCategory" xml:space="preserve">
+  </data><data name="Home_CreateCategory" xml:space="preserve">
     <value>Create a category</value>
-  </data>
-  <data name="Home_Recalculating" xml:space="preserve">
+  </data><data name="Home_Recalculating" xml:space="preserve">
     <value>Recalculating {0} after your last change…</value>
-  </data>
-  <data name="Activity_All" xml:space="preserve">
+  </data><data name="Activity_All" xml:space="preserve">
     <value>All</value>
-  </data>
-  <data name="Activity_Spent" xml:space="preserve">
+  </data><data name="Activity_Spent" xml:space="preserve">
     <value>Spent</value>
-  </data>
-  <data name="Activity_Income" xml:space="preserve">
+  </data><data name="Activity_Income" xml:space="preserve">
     <value>Income</value>
-  </data>
-  <data name="Activity_Saved" xml:space="preserve">
+  </data><data name="Activity_Saved" xml:space="preserve">
     <value>Saved</value>
-  </data>
-  <data name="Activity_SoFar" xml:space="preserve">
+  </data><data name="Activity_SoFar" xml:space="preserve">
     <value>So far:</value>
-  </data>
-  <data name="Activity_In" xml:space="preserve">
+  </data><data name="Activity_In" xml:space="preserve">
     <value>in,</value>
-  </data>
-  <data name="Activity_OutAnd" xml:space="preserve">
+  </data><data name="Activity_OutAnd" xml:space="preserve">
     <value>out and</value>
-  </data>
-  <data name="Activity_PutAside" xml:space="preserve">
+  </data><data name="Activity_PutAside" xml:space="preserve">
     <value>put aside.</value>
-  </data>
-  <data name="Activity_End" xml:space="preserve">
+  </data><data name="Activity_End" xml:space="preserve">
     <value>That’s everything since {0}.</value>
-  </data>
-  <data name="Activity_Empty" xml:space="preserve">
+  </data><data name="Activity_Empty" xml:space="preserve">
     <value>Nothing here for this period yet.</value>
-  </data>
-  <data name="Activity_Filtered" xml:space="preserve">
+  </data><data name="Activity_Filtered" xml:space="preserve">
     <value>Filters applied</value>
-  </data>
-  <data name="Activity_ResetFilters" xml:space="preserve">
+  </data><data name="Activity_ResetFilters" xml:space="preserve">
     <value>Reset</value>
-  </data>
-  <data name="Insights_Week" xml:space="preserve">
+  </data><data name="Insights_Week" xml:space="preserve">
     <value>Week</value>
-  </data>
-  <data name="Insights_Month" xml:space="preserve">
+  </data><data name="Insights_Month" xml:space="preserve">
     <value>Month</value>
-  </data>
-  <data name="Insights_Year" xml:space="preserve">
+  </data><data name="Insights_Year" xml:space="preserve">
     <value>Year</value>
-  </data>
-  <data name="Insights_Custom" xml:space="preserve">
+  </data><data name="Insights_Custom" xml:space="preserve">
     <value>Custom</value>
-  </data>
-  <data name="Insights_KeptSoFar" xml:space="preserve">
+  </data><data name="Insights_KeptSoFar" xml:space="preserve">
     <value>Kept so far</value>
-  </data>
-  <data name="Insights_KeptText" xml:space="preserve">
+  </data><data name="Insights_KeptText" xml:space="preserve">
     <value>You’ve kept {0} of your income so far.</value>
-  </data>
-  <data name="Insights_NoIncome" xml:space="preserve">
+  </data><data name="Insights_NoIncome" xml:space="preserve">
     <value>No income in this period yet.</value>
-  </data>
-  <data name="Insights_Income" xml:space="preserve">
+  </data><data name="Insights_Income" xml:space="preserve">
     <value>Income</value>
-  </data>
-  <data name="Insights_Spent" xml:space="preserve">
+  </data><data name="Insights_Spent" xml:space="preserve">
     <value>Spent</value>
-  </data>
-  <data name="Insights_PutAside" xml:space="preserve">
+  </data><data name="Insights_PutAside" xml:space="preserve">
     <value>Put aside</value>
-  </data>
-  <data name="Insights_WhereItWent" xml:space="preserve">
+  </data><data name="Insights_WhereItWent" xml:space="preserve">
     <value>Where it went</value>
-  </data>
-  <data name="Insights_Used" xml:space="preserve">
+  </data><data name="Insights_Used" xml:space="preserve">
     <value>{0} used</value>
-  </data>
-  <data name="Insights_OfNeeds" xml:space="preserve">
+  </data><data name="Insights_OfNeeds" xml:space="preserve">
     <value>{0} · {1} of needs</value>
-  </data>
-  <data name="Insights_OfWants" xml:space="preserve">
+  </data><data name="Insights_OfWants" xml:space="preserve">
     <value>{0} · {1} of wants</value>
-  </data>
-  <data name="Insights_OfGoal" xml:space="preserve">
+  </data><data name="Insights_OfGoal" xml:space="preserve">
     <value>{0} · {1} of goal</value>
-  </data>
-  <data name="Insights_DayByDay" xml:space="preserve">
+  </data><data name="Insights_DayByDay" xml:space="preserve">
     <value>Day by day</value>
-  </data>
-  <data name="Insights_WeekByWeek" xml:space="preserve">
+  </data><data name="Insights_WeekByWeek" xml:space="preserve">
     <value>Week by week</value>
-  </data>
-  <data name="Insights_SavingsNotCounted" xml:space="preserve">
+  </data><data name="Insights_SavingsNotCounted" xml:space="preserve">
     <value>savings not counted</value>
-  </data>
-  <data name="Insights_PerDay" xml:space="preserve">
+  </data><data name="Insights_PerDay" xml:space="preserve">
     <value>{0} a day</value>
-  </data>
-  <data name="Insights_PerWeek" xml:space="preserve">
+  </data><data name="Insights_PerWeek" xml:space="preserve">
     <value>{0} a week</value>
-  </data>
-  <data name="Insights_TodayMark" xml:space="preserve">
+  </data><data name="Insights_TodayMark" xml:space="preserve">
     <value>today</value>
-  </data>
-  <data name="Insights_AgainstLimits" xml:space="preserve">
+  </data><data name="Insights_AgainstLimits" xml:space="preserve">
     <value>Against your limits</value>
-  </data>
-  <data name="Insights_Limit" xml:space="preserve">
+  </data><data name="Insights_Limit" xml:space="preserve">
     <value>limit</value>
-  </data>
-  <data name="Insights_OfLimit" xml:space="preserve">
+  </data><data name="Insights_OfLimit" xml:space="preserve">
     <value>of {0}</value>
-  </data>
-  <data name="Insights_NoLimitLower" xml:space="preserve">
+  </data><data name="Insights_NoLimitLower" xml:space="preserve">
     <value>no limit</value>
-  </data>
-  <data name="Insights_NoCategories" xml:space="preserve">
+  </data><data name="Insights_NoCategories" xml:space="preserve">
     <value>No category spending in this period.</value>
-  </data>
-  <data name="NewTransaction_Title" xml:space="preserve">
+  </data><data name="NewTransaction_Title" xml:space="preserve">
     <value>New transaction</value>
-  </data>
-  <data name="NewTransaction_EditTitle" xml:space="preserve">
+  </data><data name="NewTransaction_EditTitle" xml:space="preserve">
     <value>Edit transaction</value>
-  </data>
-  <data name="NewTransaction_NoCategory" xml:space="preserve">
+  </data><data name="NewTransaction_NoCategory" xml:space="preserve">
     <value>No category</value>
-  </data>
-  <data name="NewTransaction_IncomeHint" xml:space="preserve">
+  </data><data name="NewTransaction_IncomeHint" xml:space="preserve">
     <value>Income goes straight to your balance and raises this month’s 50/30/20 budgets.</value>
-  </data>
-  <data name="NewTransaction_WithdrawHint" xml:space="preserve">
+  </data><data name="NewTransaction_WithdrawHint" xml:space="preserve">
     <value>Taken from your savings in {0} and added to the balance.</value>
-  </data>
-  <data name="NewTransaction_Note" xml:space="preserve">
+  </data><data name="NewTransaction_Note" xml:space="preserve">
     <value>Add a note</value>
-  </data>
-  <data name="NewTransaction_Save" xml:space="preserve">
+  </data><data name="NewTransaction_Save" xml:space="preserve">
     <value>Save · {0}</value>
-  </data>
-  <data name="NewTransaction_InProfile" xml:space="preserve">
+  </data><data name="NewTransaction_InProfile" xml:space="preserve">
     <value>= {0} in {1}</value>
-  </data>
-  <data name="NewTransaction_EnterProfileAmount" xml:space="preserve">
+  </data><data name="NewTransaction_EnterProfileAmount" xml:space="preserve">
     <value>Tap to enter the amount in {0}</value>
-  </data>
-  <data name="NewTransaction_Rate" xml:space="preserve">
+  </data><data name="NewTransaction_Rate" xml:space="preserve">
     <value>1 {0} = {1}</value>
-  </data>
-  <data name="NewTransaction_Currency" xml:space="preserve">
+  </data><data name="NewTransaction_Currency" xml:space="preserve">
     <value>Currency</value>
-  </data>
-  <data name="NewTransaction_Repeat" xml:space="preserve">
+  </data><data name="NewTransaction_Repeat" xml:space="preserve">
     <value>Repeat</value>
-  </data>
-  <data name="NewTransaction_NoRepeat" xml:space="preserve">
+  </data><data name="NewTransaction_NoRepeat" xml:space="preserve">
     <value>Doesn’t repeat</value>
-  </data>
-  <data name="NewTransaction_Delete" xml:space="preserve">
+  </data><data name="NewTransaction_Delete" xml:space="preserve">
     <value>Delete</value>
-  </data>
-  <data name="NewTransaction_DecimalPoint" xml:space="preserve">
+  </data><data name="NewTransaction_DecimalPoint" xml:space="preserve">
     <value>Decimal point</value>
-  </data>
-  <data name="Settings_Subtitle" xml:space="preserve">
+  </data><data name="Settings_Subtitle" xml:space="preserve">
     <value>Each profile keeps its own currency, budget and history.</value>
-  </data>
-  <data name="Settings_NewProfile" xml:space="preserve">
+  </data><data name="Settings_NewProfile" xml:space="preserve">
     <value>New profile</value>
-  </data>
-  <data name="Settings_InUse" xml:space="preserve">
+  </data><data name="Settings_InUse" xml:space="preserve">
     <value>In use</value>
-  </data>
-  <data name="Settings_Switch" xml:space="preserve">
+  </data><data name="Settings_Switch" xml:space="preserve">
     <value>Switch</value>
-  </data>
-  <data name="Settings_ProfileLeft" xml:space="preserve">
+  </data><data name="Settings_ProfileLeft" xml:space="preserve">
     <value>{0} · {1} left</value>
-  </data>
-  <data name="Settings_Budget" xml:space="preserve">
+  </data><data name="Settings_Budget" xml:space="preserve">
     <value>Budget</value>
-  </data>
-  <data name="Settings_CategoriesLimits" xml:space="preserve">
+  </data><data name="Settings_CategoriesLimits" xml:space="preserve">
     <value>Categories &amp; limits</value>
-  </data>
-  <data name="Settings_CategoriesSummary" xml:space="preserve">
+  </data><data name="Settings_CategoriesSummary" xml:space="preserve">
     <value>{0} · {1} a month</value>
-  </data>
-  <data name="Settings_BudgetSplit" xml:space="preserve">
+  </data><data name="Settings_BudgetSplit" xml:space="preserve">
     <value>Budget split</value>
-  </data>
-  <data name="Settings_BudgetSplitInfo" xml:space="preserve">
+  </data><data name="Settings_BudgetSplitInfo" xml:space="preserve">
     <value>Profitocracy splits every income 50/30/20: half for needs, 30% for wants and 20% for savings.</value>
-  </data>
-  <data name="Settings_Appearance" xml:space="preserve">
+  </data><data name="Settings_Appearance" xml:space="preserve">
     <value>Appearance</value>
-  </data>
-  <data name="Settings_Footer" xml:space="preserve">
+  </data><data name="Settings_Footer" xml:space="preserve">
     <value>Everything stays on this device. Profitocracy is open source — no accounts, no tracking.</value>
-  </data>
-  <data name="Categories_Subtitle" xml:space="preserve">
+  </data><data name="Categories_Subtitle" xml:space="preserve">
     <value>Monthly limits for {0}. Tap one to change it.</value>
-  </data>
-  <data name="Categories_SpentThisMonth" xml:space="preserve">
+  </data><data name="Categories_SpentThisMonth" xml:space="preserve">
     <value>{0} spent this month</value>
-  </data>
-  <data name="Categories_OverSpent" xml:space="preserve">
+  </data><data name="Categories_OverSpent" xml:space="preserve">
     <value>{0} over · {1} spent</value>
-  </data>
-  <data name="Categories_AMonth" xml:space="preserve">
+  </data><data name="Categories_AMonth" xml:space="preserve">
     <value>a month</value>
-  </data>
-  <data name="Categories_SetOne" xml:space="preserve">
+  </data><data name="Categories_SetOne" xml:space="preserve">
     <value>set one</value>
-  </data>
-  <data name="Categories_LimitsAddUp" xml:space="preserve">
+  </data><data name="Categories_LimitsAddUp" xml:space="preserve">
     <value>Limits add up to</value>
-  </data>
-  <data name="Categories_LimitsTotal" xml:space="preserve">
+  </data><data name="Categories_LimitsTotal" xml:space="preserve">
     <value>{0} a month · {1} of income</value>
-  </data>
-  <data name="Categories_LimitsTotalNoIncome" xml:space="preserve">
+  </data><data name="Categories_LimitsTotalNoIncome" xml:space="preserve">
     <value>{0} a month</value>
-  </data>
-  <data name="Categories_Add" xml:space="preserve">
+  </data><data name="Categories_Add" xml:space="preserve">
     <value>Add a category</value>
-  </data>
-  <data name="Common_Cancel" xml:space="preserve">
+  </data><data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
-  </data>
-  <data name="Insights_StillYours" xml:space="preserve">
+  </data><data name="Insights_StillYours" xml:space="preserve">
     <value>{0} of {1} income is still yours.</value>
-  </data>
-  <data name="Insights_BySpendingType" xml:space="preserve">
+  </data><data name="Insights_BySpendingType" xml:space="preserve">
     <value>by spending type</value>
-  </data>
-  <data name="Insights_SpentAndSaved" xml:space="preserve">
+  </data><data name="Insights_SpentAndSaved" xml:space="preserve">
     <value>spent and saved</value>
-  </data>
-  <data name="Insights_BarsCut" xml:space="preserve">
+  </data><data name="Insights_BarsCut" xml:space="preserve">
     <value>Bars above twice the allowance are cut short.</value>
-  </data>
-  <data name="NewTransaction_Amount" xml:space="preserve">
+  </data><data name="NewTransaction_Amount" xml:space="preserve">
     <value>Amount</value>
-  </data>
-</root>
+  </data></root>

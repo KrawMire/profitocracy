@@ -34,7 +34,8 @@ internal class ProfileMapper : IInfrastructureMapper<Profile, ProfileModel>
             builder.AddCategoryExpense(
                 modelCategory.CategoryId,
                 modelCategory.Name,
-                modelCategory.PlannedAmount);
+                modelCategory.PlannedAmount,
+                modelCategory.IconKey);
         }
 
         return builder.Build();
@@ -47,6 +48,7 @@ internal class ProfileMapper : IInfrastructureMapper<Profile, ProfileModel>
             {
                 CategoryId = c.Id,
                 Name = c.Name,
+                IconKey = c.IconKey,
                 PlannedAmount = c.PlannedAmount
             })
             .ToList();

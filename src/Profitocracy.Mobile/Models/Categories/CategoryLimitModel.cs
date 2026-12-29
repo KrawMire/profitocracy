@@ -6,6 +6,7 @@ namespace Profitocracy.Mobile.Models.Categories;
 public class CategoryLimitModel
 {
     public required string Name { get; init; }
+    public required string IconData { get; init; }
     public required string Actual { get; init; }
 
     /// <summary>

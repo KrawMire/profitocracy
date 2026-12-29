@@ -103,7 +103,7 @@ public class MockTransactionRepository : ITransactionRepository
         return Task.FromResult(categoryId);
     }
 
-    public Task<Guid> ChangeCategoryName(Guid categoryId, string newName)
+    public Task<Guid> UpdateCategoryDetails(Guid categoryId, string newName, string? iconKey)
     {
         foreach (var transaction in _transactions.Values.Where(t => t.Category?.Id == categoryId))
         {
@@ -113,6 +113,7 @@ public class MockTransactionRepository : ITransactionRepository
             }
 
             transaction.Category.Name = newName;
+            transaction.Category.IconKey = iconKey;
         }
         return Task.FromResult(categoryId);
     }

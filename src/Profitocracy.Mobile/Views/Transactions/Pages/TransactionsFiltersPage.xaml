@@ -103,6 +103,7 @@
                         <StackLayout Margin="0,16,0,0">
                             <Label Text="{x:Static resx:AppResources.TransactionsFilters_AmountToSearch}"/>
                             <Entry Margin="0,4,0,0"
+                                   StyleClass="Amount"
                                    Keyboard="Numeric"
                                    Text="{Binding DisplayAmount, Mode=TwoWay}"/>
                         </StackLayout>

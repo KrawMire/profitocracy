@@ -33,6 +33,10 @@ public partial class App : Application
 
                 authPage.AuthPassed += (_, _) =>
                 {
+                    // PIN and biometric checks can finish together. Only the first should open the shell.
+                    if (newWindow.Page != authPage)
+                        return;
+
                     var page = _serviceProvider.GetRequiredService<AppShell>();
                     newWindow.Page = page;
                 };

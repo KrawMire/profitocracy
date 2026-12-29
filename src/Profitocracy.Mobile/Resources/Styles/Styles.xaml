@@ -563,50 +563,26 @@
     </Style>
 
     <!-- Auth Page -->
-    <Style TargetType="Border" x:Key="MissedAuthCodeDigit">
-        <Setter Property="StrokeThickness" Value="0" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkSurface}}" />
-        <Setter Property="MaximumHeightRequest" Value="56" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
-        <Setter Property="Height" Value="56" />
-    </Style>
-
-    <Style TargetType="Border" x:Key="ActiveAuthCodeDigit">
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource NoteGreen}, Dark={StaticResource DarkNoteGreen}}" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
-        <Setter Property="Height" Value="56" />
-        <Setter Property="StrokeThickness" Value="0" />
-        <Setter Property="MaximumHeightRequest" Value="56" />
-    </Style>
-
-    <Style TargetType="Border" x:Key="AuthCodeDigitInput">
-        <Setter Property="Padding" Value="8" />
-        <Setter Property="StrokeThickness" Value="0" />
-        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkSurface}}" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
-        <Setter Property="Height" Value="56" />
-    </Style>
-
-    <Style TargetType="Label" x:Key="AuthCodeDigitInputText">
-        <Setter Property="FontSize" Value="24" />
+    <Style TargetType="Button" x:Key="AuthKey">
+        <Setter Property="HeightRequest" Value="64" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontFamily" Value="SansSemiBold" />
         <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}"/>
-        <Setter Property="FontFamily" Value="SansBold" />
-        <Setter Property="VerticalTextAlignment" Value="Center" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
-    </Style>
-
-    <Style TargetType="Label" x:Key="AuthCodeDigitText">
-        <Setter Property="FontSize" Value="24" />
-        <Setter Property="TextColor" Value="{StaticResource Chartreuse}"/>
-        <Setter Property="VerticalTextAlignment" Value="Center" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
-    </Style>
-
-    <Style TargetType="Label" x:Key="AuthTitle">
-        <Setter Property="FontSize" Value="30" />
-        <Setter Property="VerticalTextAlignment" Value="Center" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
-        <Setter Property="FontFamily" Value="SansBold" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource DarkSurface}}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource MainTint}, Dark={StaticResource DarkNoteTrack}}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <!-- Design system: type scale (see the design tokens) -->

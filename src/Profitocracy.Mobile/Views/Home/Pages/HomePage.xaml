@@ -383,8 +383,14 @@
                                             <TapGestureRecognizer Tapped="CategoryLayout_OnTapped"/>
                                         </VerticalStackLayout.GestureRecognizers>
                                         <controls:ListDivider/>
-                                        <VerticalStackLayout Padding="16,14">
-                                            <Grid ColumnDefinitions="*,auto"
+                                        <Grid Padding="16,14" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto"
+                                              ColumnSpacing="12">
+                                            <Border Grid.RowSpan="2" Style="{StaticResource IconTile}">
+                                                <controls:IconView Data="{Binding IconData}" Size="24"
+                                                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                                                   Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}"/>
+                                            </Border>
+                                            <Grid Grid.Column="1" ColumnDefinitions="*,auto"
                                                   ColumnSpacing="8">
                                                 <Label Grid.Column="0"
                                                        Style="{StaticResource TextBodyStrong}"
@@ -407,7 +413,7 @@
                                                     </Label.Triggers>
                                                 </Label>
                                             </Grid>
-                                            <Grid ColumnDefinitions="*,auto"
+                                            <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,auto"
                                                   ColumnSpacing="8"
                                                   Margin="0,4,0,0">
                                                 <Label Grid.Column="0"
@@ -433,7 +439,7 @@
                                                     </Label.Triggers>
                                                 </Label>
                                             </Grid>
-                                            <controls:MeterView Margin="0,8,0,0"
+                                            <controls:MeterView Grid.Row="2" Grid.Column="1" Margin="0,8,0,0"
                                                                 IsVisible="{Binding HasLimit}"
                                                                 Progress="{Binding Ratio}"
                                                                 TrackColor="{AppThemeBinding Light={StaticResource Line}, Dark={StaticResource DarkLine}}"
@@ -447,7 +453,7 @@
                                                     </DataTrigger>
                                                 </controls:MeterView.Triggers>
                                             </controls:MeterView>
-                                        </VerticalStackLayout>
+                                        </Grid>
                                     </VerticalStackLayout>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>

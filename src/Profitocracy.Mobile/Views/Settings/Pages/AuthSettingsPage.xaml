@@ -22,27 +22,20 @@
                                 Margin="0,16,0,0">
                         <Label Text="{x:Static resx:AppResources.AuthSettings_Enabled}"
                                VerticalTextAlignment="Center"/>
-                        <Switch IsToggled="{Binding IsEnabled, Mode=TwoWay}"/>
+                        <Switch x:Name="Protection" IsToggled="{Binding IsEnabled, Mode=OneWay}" Toggled="Protection_OnToggled"/>
                     </FlexLayout>
                 </controls:ContentSectionView>
 
                 <controls:ContentSectionView IsVisible="{Binding IsEnabled}"
                                              Title="{x:Static resx:AppResources.AuthSettings_Authentication}">
-                    <StackLayout>
-                        <FlexLayout JustifyContent="SpaceBetween"
-                                    Margin="0,16,0,0">
+                    <VerticalStackLayout Margin="0,16,0,0" Spacing="10">
+                        <Button Text="{x:Static resx:AppResources.AuthSettings_ChangePin}" Clicked="ChangePin_OnClicked"/>
+                        <FlexLayout JustifyContent="SpaceBetween">
                             <Label Text="{x:Static resx:AppResources.AuthSettings_UseBiometrics}"
                                    VerticalTextAlignment="Center"/>
                             <Switch IsToggled="{Binding IsBiometricEnabled, Mode=TwoWay}"/>
                         </FlexLayout>
-
-                        <StackLayout Margin="0,16,0,0">
-                            <Label Text="{x:Static resx:AppResources.AuthSettings_PassCode}"/>
-                            <Entry Margin="0,4,0,0"
-                                   Text="{Binding Code, Mode=TwoWay}"
-                                   Keyboard="Numeric"/>
-                        </StackLayout>
-                    </StackLayout>
+                    </VerticalStackLayout>
                 </controls:ContentSectionView>
             </StackLayout>
         </ScrollView>
