@@ -27,29 +27,29 @@ public static class Icons
     public const string Trash = "M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3";
 
     public const string Food = "M8 3v8M5 3v5a3 3 0 0 0 6 0V3M8 11v10M19 21V3c-3 1.5-4 4-4 7v3h4";
-    public const string Card = "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM2 10h20M6 15h4";
+    public const string Card = "M4.8 5.7h14.4a1.8 1.8 0 0 1 1.8 1.8v9a1.8 1.8 0 0 1-1.8 1.8H4.8a1.8 1.8 0 0 1-1.8-1.8V7.5a1.8 1.8 0 0 1 1.8-1.8zM3 10.2h18M6.6 14.7h3.6";
     public const string Receipt = "M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6";
     public const string Car = "M3 15v-4l2-6h14l2 6v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM6 16v3M18 16v3M3 11h18M6 13.5h1M17 13.5h1";
-    public const string Cloud = "M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z";
+    public const string Cloud = "M7.6 18.03h9.57a3.83 3.83 0 0 0 0.48-7.63A5.74 5.74 0 0 0 6.64 9.89 4.07 4.07 0 0 0 7.6 18.03z";
     public const string Heart = "M20.8 6.6a5 5 0 0 0-8.8-1.6 5 5 0 0 0-8.8 1.6C2.3 10.8 7 15.5 12 20c5-4.5 9.7-9.2 8.8-13.4z";
     public const string Coins = "M9 3a6 6 0 1 0 0 12a6 6 0 1 0 0-12zM15.6 9.4A6 6 0 1 1 9.4 15.6";
-    public const string Wallet = "M3 7a2 2 0 0 1 2-2h13v4M3 7v10a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14h.01";
+    public const string Wallet = "M3 7a2 2 0 0 1 2-2h14v4M3 7v10a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01";
     public const string Tag = "M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5v.01";
-    public const string Cart = "M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M19 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0";
+    public const string Cart = "M3 3.9h2.7l2.7 11.7h9.9l2.7-8.1H6.6M10.2 19.2a0.9 0.9 0 1 1-1.8 0 0.9 0.9 0 1 1 1.8 0M18.3 19.2a0.9 0.9 0 1 1-1.8 0 0.9 0.9 0 1 1 1.8 0";
     public const string Bag = "M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4";
-    public const string Coffee = "M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2M4 21h16";
+    public const string Coffee = "M3 8.21h13.26v4.74a5.68 5.68 0 0 1-5.68 5.68H8.68a5.68 5.68 0 0 1-5.68-5.68zM16.26 9.16h1.89a2.84 2.84 0 0 1 0 5.68h-1.89M6.79 3.47v1.89M11.53 3.47v1.89M3.95 20.53h15.16";
     public const string Gift = "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8 18-3 23 8 12 8z";
-    public const string Shirt = "M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z";
+    public const string Shirt = "M8.4 3.9a3.6 3.6 0 0 0 7.2 0l5.4 3.6-2.7 4.5-1.8-0.9v9H7.5V11.1l-1.8 0.9-2.7-4.5z";
     public const string Bus = "M5 5q0-2 2-2h10q2 0 2 2v13H5zM5 13h14M5 7h14M8 18v3M16 18v3M8 15.5h.1M16 15.5h.1";
-    public const string Plane = "M10 9V5q2-6 4 0v4l8 5v2l-8-2v4l2 2v1l-4-1-4 1v-1l2-2v-4l-8 2v-2z";
+    public const string Plane = "M10.2 9.75V6.15q1.8-5.4 3.6 0v3.6l7.2 4.5v1.8l-7.2-1.8v3.6l1.8 1.8v0.9l-3.6-0.9-3.6 0.9v-0.9l1.8-1.8v-3.6l-7.2 1.8v-1.8z";
     public const string Fuel = "M3 21h13M5 21V3h9v18M5 10h9M14 13h2q1 0 1 2v2a2 2 0 0 0 4 0V8l-4-4M18 5v4h3";
     public const string Medical = "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z";
     public const string Fitness = "M3 9v6M6 6v12M18 6v12M21 9v6M3 12h18";
-    public const string Book = "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14";
-    public const string Music = "M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0";
-    public const string Phone = "M7 2h10q1 0 1 1v18q0 1-1 1H7q-1 0-1-1V3q0-1 1-1zM11 18h2";
-    public const string Bolt = "M14 2 4 14h7l-1 8 10-12h-7z";
-    public const string Paw = "M6 17q6-12 12 0c3 7-4 3-6 3s-9 4-6-3zM5 10a1.5 2 0 1 1-3 0 1.5 2 0 1 1 3 0M10 5a1.5 2 0 1 1-3 0 1.5 2 0 1 1 3 0M17 5a1.5 2 0 1 1-3 0 1.5 2 0 1 1 3 0M22 10a1.5 2 0 1 1-3 0 1.5 2 0 1 1 3 0";
+    public const string Book = "M12 6.51Q7.5 3.81 3 5.61v12.6q4.5-1.8 9 0.9 4.5-2.7 9-0.9V5.61q-4.5-1.8-9 0.9v12.6";
+    public const string Music = "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0";
+    public const string Phone = "M7.5 3h9q0.9 0 0.9 0.9v16.2q0 0.9-0.9 0.9H7.5q-0.9 0-0.9-0.9V3.9q0-0.9 0.9-0.9zM11.1 17.4h1.8";
+    public const string Bolt = "M13.8 3 4.8 13.8h6.3l-0.9 7.2 9-10.8h-6.3z";
+    public const string Paw = "M6.6 16.41q5.4-10.8 10.8 0c2.7 6.3-3.6 2.7-5.4 2.7s-8.1 3.6-5.4-2.7zM5.7 10.11a1.35 1.8 0 1 1-2.7 0 1.35 1.8 0 1 1 2.7 0M10.2 5.61a1.35 1.8 0 1 1-2.7 0 1.35 1.8 0 1 1 2.7 0M16.5 5.61a1.35 1.8 0 1 1-2.7 0 1.35 1.8 0 1 1 2.7 0M21 10.11a1.35 1.8 0 1 1-2.7 0 1.35 1.8 0 1 1 2.7 0";
 }
 
 public sealed record CategoryIcon(string Key, string Data)

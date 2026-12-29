@@ -82,10 +82,7 @@
                                                 </DataTrigger>
                                             </Border.Triggers>
                                             <controls:IconView Data="{Binding IconData}"
-                                                               Size="24"
-                                                               HorizontalOptions="Center"
-                                                               VerticalOptions="Center"
-                                                               Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}">
+                                                               Style="{StaticResource CategoryIcon}">
                                                 <controls:IconView.Triggers>
                                                     <DataTrigger TargetType="controls:IconView"
                                                                  Binding="{Binding IsOver}"
