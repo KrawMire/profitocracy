@@ -26,6 +26,8 @@ public class IconView : ContentView
             StrokeLineJoin = PenLineJoin.Round,
             HorizontalOptions = LayoutOptions.Start,
             VerticalOptions = LayoutOptions.Start,
+            WidthRequest = GridSize,
+            HeightRequest = GridSize,
         };
 
         Content = _path;
@@ -105,8 +107,9 @@ public class IconView : ContentView
         WidthRequest = Size;
         HeightRequest = Size;
 
-        _path.WidthRequest = Size;
-        _path.HeightRequest = Size;
+        // MAUI shifts overflowing paths before scaling them. Keep the path at GridSize
+        // and use the margin to match the scaled icon's bounds.
+        _path.Margin = new Thickness(0, 0, Size - GridSize, Size - GridSize);
         _path.RenderTransform = new ScaleTransform(scale, scale);
         _path.StrokeThickness = StrokeWidth * scale;
     }
