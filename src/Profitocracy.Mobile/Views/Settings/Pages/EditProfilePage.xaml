@@ -50,12 +50,15 @@
                             <Picker Grid.Column="0"
                                     IsEnabled="{Binding IsNewProfile}"
                                     x:Name="ProfileCurrencyPicker"
+                                    HorizontalTextAlignment="Center"
                                     Title="{x:Static resx:AppResources.NewTransaction_Currency}"
                                     SelectedItem="{Binding SelectedCurrency}"
                                     ItemDisplayBinding="{Binding Code}"/>
                             <Entry Grid.Column="2"
                                    StyleClass="Amount"
                                    Keyboard="Numeric"
+                                   Placeholder="0"
+                                   HorizontalTextAlignment="Center"
                                    IsEnabled="{Binding IsNewProfile}"
                                    Text="{Binding InitialBalance, Mode=TwoWay}"/>
                         </Grid>
