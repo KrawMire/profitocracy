@@ -9,7 +9,8 @@
     <Grid ColumnDefinitions="44,*,44"
           Margin="-8,0">
         <Grid Grid.Column="0"
-              HeightRequest="44">
+              HeightRequest="44"
+              IsVisible="{Binding IsCloseVisible}">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Tapped="CloseButton_OnClicked"/>
             </Grid.GestureRecognizers>

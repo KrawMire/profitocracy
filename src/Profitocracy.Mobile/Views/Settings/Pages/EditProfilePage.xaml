@@ -22,7 +22,8 @@
         <Grid VerticalOptions="Fill"
               RowDefinitions="auto,*,auto">
 
-            <controls:ModalHeaderView Title="{x:Static resx:AppResources.EditProfile_Profile}"
+            <controls:ModalHeaderView x:Name="Header"
+                                      Title="{x:Static resx:AppResources.EditProfile_Profile}"
                                       CloseClicked="CloseButton_OnClicked"/>
 
             <ScrollView Grid.Row="1"
@@ -67,11 +68,18 @@
             </ScrollView>
 
             <!-- Kept clear of the bottom edge and the system navigation bar -->
-            <Button Grid.Row="2"
-                    Margin="0,0,0,32"
-                    VerticalOptions="End"
-                    Text="{x:Static resx:AppResources.EditProfile_SaveProfile}"
-                    Clicked="Button_OnClicked"/>
+            <VerticalStackLayout x:Name="Buttons"
+                                 Grid.Row="2"
+                                 Margin="0,0,0,32"
+                                 Spacing="12">
+                <Button Text="{x:Static resx:AppResources.EditProfile_SaveProfile}"
+                        Clicked="Button_OnClicked"/>
+                <Button x:Name="RestoreButton"
+                        Style="{StaticResource SecondaryButton}"
+                        IsVisible="False"
+                        Text="{x:Static resx:AppResources.EditProfile_RestoreFromBackup}"
+                        Clicked="RestoreButton_OnClicked"/>
+            </VerticalStackLayout>
         </Grid>
     </abstractions:BaseContentPage.Content>
 </abstractions:BaseContentPage>

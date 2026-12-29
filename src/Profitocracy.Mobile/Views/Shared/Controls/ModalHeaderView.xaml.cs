@@ -23,6 +23,18 @@ public partial class ModalHeaderView : ContentView
         set => SetValue(TitleProperty, value);
     }
 
+    public static readonly BindableProperty IsCloseVisibleProperty = BindableProperty.Create(
+        nameof(IsCloseVisible),
+        typeof(bool),
+        typeof(ModalHeaderView),
+        true);
+
+    public bool IsCloseVisible
+    {
+        get => (bool)GetValue(IsCloseVisibleProperty);
+        set => SetValue(IsCloseVisibleProperty, value);
+    }
+
     private void CloseButton_OnClicked(object? sender, EventArgs e)
     {
         CloseClicked.Invoke(this, EventArgs.Empty);
