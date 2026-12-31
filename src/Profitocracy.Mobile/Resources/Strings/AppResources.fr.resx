@@ -832,16 +832,13 @@
       <value>Biométrie (FaceID, Empreinte digitale)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Utilisons la biométrie pour vous authentifier</value>
+      <value>Confirmez votre identité</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Utiliser le PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Utiliser la biométrie pour l'authentification</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Authentification</value>
+      <value>Authentification requise</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Le mot de passe est invalide</value>

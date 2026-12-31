@@ -820,16 +820,13 @@
       <value>Biometrie (FaceID, Fingerabdruck)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Lassen Sie uns die Biometrie verwenden, um Sie zu authentifizieren</value>
+      <value>Bestätigen Sie Ihre Identität</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>PIN verwenden</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Biometrie für die Authentifizierung verwenden</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Authentifizierung</value>
+      <value>Authentifizierung erforderlich</value>
   </data>
   <data name="Auth_InvalidBiometricAlert_Description" xml:space="preserve">
       <value>Biometrische Authentifizierung fehlgeschlagen</value>

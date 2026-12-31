@@ -832,16 +832,13 @@
       <value>Biometrija (FaceID, Otisak prsta)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Hajde da koristimo biometriju da vas autentifikujemo</value>
+      <value>Potvrdite identitet</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Unesite PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Korišćenje biometrije za autentifikaciju</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Autentifikacija</value>
+      <value>Potrebna je autentifikacija</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Lozinka nije validna</value>

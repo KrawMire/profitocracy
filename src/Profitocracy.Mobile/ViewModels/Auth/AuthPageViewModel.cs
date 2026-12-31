@@ -103,7 +103,7 @@ public class AuthPageViewModel : BaseNotifyObject
             Title = AppResources.Auth_Biometric_Title,
             Description = AppResources.Auth_Biometric_Description,
             NegativeText = AppResources.Auth_Biometric_NegativeText,
-            Subtitle = AppResources.Auth_Biometric_Subtitle,
+            Subtitle = AppInfo.Name,
         };
 
         var response = await _biometricService.AuthenticateAsync(authRequest, CancellationToken.None);

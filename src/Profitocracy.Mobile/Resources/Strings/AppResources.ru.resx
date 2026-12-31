@@ -832,16 +832,13 @@
       <value>Биометрия (FaceID, Отпечаток пальца)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Давайте используем биометрию для вашей аутентификации</value>
+      <value>Подтвердите личность</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Ввести PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Использование биометрии для аутентификации</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Аутентификация</value>
+      <value>Требуется аутентификация</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Пароль недействителен</value>
