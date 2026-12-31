@@ -1,16 +1,18 @@
-using Plugin.Maui.Biometric;
 using Profitocracy.Core.Integrations;
 using Profitocracy.Core.Persistence;
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Resources.Strings;
+using Profitocracy.Mobile.Services.Security;
 
 namespace Profitocracy.Mobile.ViewModels.Auth;
+
+internal enum PinResult { Pending, Invalid, Success }
 
 public class AuthPageViewModel : BaseNotifyObject
 {
     private readonly ISecurityProvider _securityProvider;
     private readonly ISettingsRepository _settingsRepository;
-    private readonly IBiometric _biometricService;
+    private readonly IBiometricAuth _biometricService;
 
     private string _hash = string.Empty;
     private string _pin = string.Empty;
@@ -26,14 +28,12 @@ public class AuthPageViewModel : BaseNotifyObject
         { "Number8", 8 },
         { "Number9", 9 },
         { "Number0", 0 },
-        { "Delete", -1 },
-        { "BiometricAuth", -2 },
     };
 
     public AuthPageViewModel(
         ISecurityProvider securityProvider,
         ISettingsRepository settingsRepository,
-        IBiometric biometricService)
+        IBiometricAuth biometricService)
     {
         _securityProvider = securityProvider;
         _settingsRepository = settingsRepository;
@@ -56,63 +56,34 @@ public class AuthPageViewModel : BaseNotifyObject
         return settings.Authentication.IsBiometricAuthEnabled;
     }
 
-    public async ValueTask<int> ProcessButton(string buttonNumber)
+    internal PinResult ProcessPin(string key)
     {
-        var numExists = ButtonNumbers.TryGetValue(buttonNumber, out var digit);
-
-        if (!numExists)
+        if (key == "Delete")
         {
-            return -1;
+            if (_pin.Length > 0)
+                _pin = _pin[..^1];
+            return PinResult.Pending;
         }
 
-        switch (digit)
-        {
-            case -1:
-                if (_pin.Length > 0)
-                    _pin = _pin[..^1];
-                return -1;
-            case -2:
-                return await ValidateBiometricAsync();
-        }
-
-        if (Length == 0)
-            return -1;
+        if (Length == 0 || !ButtonNumbers.TryGetValue(key, out var digit))
+            return PinResult.Pending;
 
         _pin += (char)('0' + digit);
         if (_pin.Length < Length)
-            return -1;
+            return PinResult.Pending;
 
         var pin = _pin;
         _pin = string.Empty;
-        return _securityProvider.ValidatePassword(pin, _hash) ? 1 : 0;
+        return _securityProvider.ValidatePassword(pin, _hash) ? PinResult.Success : PinResult.Invalid;
     }
 
-    private async Task<int> ValidateBiometricAsync()
+    internal async Task<BiometricResult> AuthenticateAsync(CancellationToken cancellationToken)
     {
         var settings = await _settingsRepository.GetCurrentSettings();
 
         if (settings?.Authentication.IsBiometricAuthEnabled != true)
-        {
-            return -2;
-        }
+            return BiometricResult.Failed;
 
-        var authRequest = new AuthenticationRequest
-        {
-            AllowPasswordAuth = false,
-            AuthStrength = AuthenticatorStrength.Strong,
-            Title = AppResources.Auth_Biometric_Title,
-            Description = AppResources.Auth_Biometric_Description,
-            NegativeText = AppResources.Auth_Biometric_NegativeText,
-            Subtitle = AppInfo.Name,
-        };
-
-        var response = await _biometricService.AuthenticateAsync(authRequest, CancellationToken.None);
-
-        return response.Status switch
-        {
-            BiometricResponseStatus.Failure => -2,
-            BiometricResponseStatus.Success => 1,
-            _ => 0,
-        };
+        return await _biometricService.AuthenticateAsync(cancellationToken);
     }
 }

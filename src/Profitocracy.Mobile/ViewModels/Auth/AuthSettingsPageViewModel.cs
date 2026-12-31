@@ -1,8 +1,8 @@
-using Plugin.Maui.Biometric;
 using Profitocracy.Core.Integrations;
 using Profitocracy.Core.Persistence;
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Resources.Strings;
+using Profitocracy.Mobile.Services.Security;
 
 namespace Profitocracy.Mobile.ViewModels.Auth;
 
@@ -14,12 +14,12 @@ public class AuthSettingsPageViewModel : BaseNotifyObject
 
     private readonly ISettingsRepository _settingsRepository;
     private readonly ISecurityProvider _securityProvider;
-    private readonly IBiometric _biometricService;
+    private readonly IBiometricAuth _biometricService;
 
     public AuthSettingsPageViewModel(
         ISettingsRepository settingsRepository,
         ISecurityProvider securityProvider,
-        IBiometric biometricService)
+        IBiometricAuth biometricService)
     {
         _settingsRepository = settingsRepository;
         _securityProvider = securityProvider;
@@ -77,28 +77,17 @@ public class AuthSettingsPageViewModel : BaseNotifyObject
             if (string.IsNullOrEmpty(_pinHash))
                 throw new InvalidOperationException(AppResources.AuthSettings_Error_PassCodeFormat);
 
+            if (IsBiometricEnabled && !_biometricService.IsAvailable())
+            {
+                IsBiometricEnabled = false;
+                throw new NotSupportedException(AppResources.AuthSettings_BiometricNotSupported);
+            }
+
             settings.EnableAuthentication(IsBiometricEnabled, _pinHash);
         }
         else
         {
             settings.DisableAuthentication();
-        }
-
-        if (settings.Authentication.IsBiometricAuthEnabled)
-        {
-            if (!_biometricService.IsPlatformSupported)
-            {
-                IsBiometricEnabled = false;
-                throw new NotSupportedException(AppResources.AuthSettings_BiometricNotSupported);
-            }
-
-            var bioStatus = await _biometricService.GetAuthenticationStatusAsync();
-
-            if (bioStatus != BiometricHwStatus.Success)
-            {
-                IsBiometricEnabled = false;
-                throw new NotSupportedException(AppResources.AuthSettings_BiometricNotSupported);
-            }
         }
 
         await _settingsRepository.CreateOrUpdate(settings);

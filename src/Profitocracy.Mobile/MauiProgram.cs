@@ -2,10 +2,10 @@
 using Microsoft.Maui.Platform;
 using Plugin.LocalNotification;
 using Plugin.Maui.AppRating;
-using Plugin.Maui.Biometric;
 using Profitocracy.Core;
 using Profitocracy.Infrastructure;
 using Profitocracy.Mobile.Services;
+using Profitocracy.Mobile.Services.Security;
 using Profitocracy.Mobile.Utils;
 using Profitocracy.Mobile.ViewModels.Auth;
 using Profitocracy.Mobile.ViewModels.Categories;
@@ -76,7 +76,7 @@ public static class MauiProgram
         builder.Services
             .RegisterInfrastructureServices(infrastructureConfig)
             .RegisterCoreServices()
-            .AddSingleton(BiometricAuthenticationService.Default)
+            .AddSingleton<IBiometricAuth, BiometricAuth>()
             .AddSingleton(AppRating.Default!);
 
 		var app = builder.Build();

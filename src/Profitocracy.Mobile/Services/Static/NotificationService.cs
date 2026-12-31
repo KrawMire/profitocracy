@@ -1,5 +1,6 @@
 using Plugin.LocalNotification;
 using Profitocracy.Mobile.Resources.Strings;
+using Profitocracy.Mobile.Services.Security;
 
 namespace Profitocracy.Mobile.Services.Static;
 
@@ -13,6 +14,15 @@ public static class NotificationService
         return await LocalNotificationCenter.Current.AreNotificationsEnabled();
     }
     
+    private static async Task<bool> EnsurePermission()
+    {
+        if (await AreNotificationsEnabled())
+            return true;
+
+        using var prompt = SystemPrompt.Begin();
+        return await LocalNotificationCenter.Current.RequestNotificationPermission();
+    }
+
     public static async Task<NotificationResult> ScheduleAddTransactionReminderNotification(TimeSpan scheduleTime)
     {
         var notificationService = LocalNotificationCenter.Current;
@@ -22,17 +32,8 @@ public static class NotificationService
             return NotificationResult.NotSupported;
         }
 
-        var enabled = await notificationService.AreNotificationsEnabled();
-
-        if (!enabled)
-        {
-            var permitted = await notificationService.RequestNotificationPermission();
-
-            if (!permitted)
-            {
-                return NotificationResult.NotPermitted;
-            }
-        }
+        if (!await EnsurePermission())
+            return NotificationResult.NotPermitted;
 
         var currentDate = DateTime.Now.Date;
         var scheduledTime =
@@ -87,17 +88,8 @@ public static class NotificationService
             return NotificationResult.NotSupported;
         }
 
-        var enabled = await notificationService.AreNotificationsEnabled();
-
-        if (!enabled)
-        {
-            var permitted = await notificationService.RequestNotificationPermission();
-
-            if (!permitted)
-            {
-                return NotificationResult.NotPermitted;
-            }
-        }
+        if (!await EnsurePermission())
+            return NotificationResult.NotPermitted;
 
         var notification = new NotificationRequest
         {
