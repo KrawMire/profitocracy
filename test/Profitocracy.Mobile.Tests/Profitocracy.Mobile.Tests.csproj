@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <Using Include="Xunit" />
+    <Compile Include="../../src/Profitocracy.Mobile/Services/Security/AppLockPolicy.cs" Link="AppLockPolicy.cs" />
+    <Compile Include="../../src/Profitocracy.Mobile/Services/Security/IBiometricAuth.cs" Link="IBiometricAuth.cs" />
+    <Compile Include="../../src/Profitocracy.Mobile/Platforms/Android/WindowPrivacy.cs" Link="WindowPrivacy.cs" />
+    <Compile Include="../../src/Profitocracy.Mobile/Platforms/iOS/ScenePrivacy.cs" Link="ScenePrivacy.cs" />
+    <Compile Include="../../src/Profitocracy.Mobile/Platforms/iOS/BiometricAuth.cs" Link="BiometricAuth.cs" />
+  </ItemGroup>
+</Project>

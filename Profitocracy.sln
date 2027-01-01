@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Profitocracy.Core.Tests", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Profitocracy.Infrastructure.Tests", "test\Profitocracy.Infrastructure.Tests\Profitocracy.Infrastructure.Tests.csproj", "{78B0DFBE-7257-452F-BD1B-C50EC572A4BE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Profitocracy.Mobile.Tests", "test\Profitocracy.Mobile.Tests\Profitocracy.Mobile.Tests.csproj", "{5F3B1A21-120B-4A4D-9783-F0C2F2372F67}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -44,6 +46,10 @@ Global
 		{78B0DFBE-7257-452F-BD1B-C50EC572A4BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{78B0DFBE-7257-452F-BD1B-C50EC572A4BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{78B0DFBE-7257-452F-BD1B-C50EC572A4BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F3B1A21-120B-4A4D-9783-F0C2F2372F67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F3B1A21-120B-4A4D-9783-F0C2F2372F67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F3B1A21-120B-4A4D-9783-F0C2F2372F67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F3B1A21-120B-4A4D-9783-F0C2F2372F67}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -54,5 +60,6 @@ Global
 		{BB3C766A-E726-4559-8756-75A843678C56} = {4177F8CC-8240-420B-9F67-3E849E1FCED0}
 		{E1F6EEDB-0D30-46ED-8C0B-CE70E95A6D02} = {9383FCE0-E21D-4D94-9644-17A4FF7287D6}
 		{78B0DFBE-7257-452F-BD1B-C50EC572A4BE} = {9383FCE0-E21D-4D94-9644-17A4FF7287D6}
+		{5F3B1A21-120B-4A4D-9783-F0C2F2372F67} = {9383FCE0-E21D-4D94-9644-17A4FF7287D6}
 	EndGlobalSection
 EndGlobal

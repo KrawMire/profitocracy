@@ -94,6 +94,7 @@
                         </VerticalStackLayout>
                         <HorizontalStackLayout Grid.Column="2"
                                                Spacing="4"
+                                               MinimumHeightRequest="44"
                                                Padding="8,0">
                             <sharedcontrols:IconView Data="{x:Static sharedcontrols:Icons.Check}"
                                                      Size="18"

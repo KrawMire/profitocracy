@@ -832,16 +832,13 @@
       <value>Biométricos (FaceID, Huella dactilar)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Usemos la biometría para autenticarte</value>
+      <value>Confirma tu identidad</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Usar PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Usar biometría para autenticación</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Autenticación</value>
+      <value>Autenticación requerida</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>La contraseña no es válida</value>
@@ -1394,5 +1391,26 @@
   </data>
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Importe</value>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restaurar desde una copia de seguridad</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>La copia de seguridad está dañada o no contiene perfiles</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Cómo funciona</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Toca + para registrar un gasto o un ingreso. Puedes elegir cada cuánto se repite la operación o usar otra moneda.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>El presupuesto diario te indica cuánto puedes gastar hoy. La aplicación reparte lo que te sobre entre los días que quedan del mes.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Dónde se guardan tus datos</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Entendido</value>
   </data>
 </root>

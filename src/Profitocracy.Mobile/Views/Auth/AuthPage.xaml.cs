@@ -1,5 +1,6 @@
 using Profitocracy.Mobile.Abstractions;
 using Profitocracy.Mobile.Resources.Strings;
+using Profitocracy.Mobile.Services.Security;
 using Profitocracy.Mobile.ViewModels.Auth;
 
 namespace Profitocracy.Mobile.Views.Auth;
@@ -10,6 +11,7 @@ public partial class AuthPage : BaseContentPage
     private const int LongPin = 6;
 
     private readonly AuthPageViewModel? _viewModel;
+    private readonly CancellationToken _lifetime = default;
     private readonly Action<string>? _setPin;
     private readonly string _setupTitle = string.Empty;
     private string _typed = string.Empty;
@@ -22,6 +24,16 @@ public partial class AuthPage : BaseContentPage
         _viewModel = viewModel;
 
         Loaded += AuthPage_OnLoaded;
+        // Cancel pending biometric prompts when the page closes.
+        var lifetime = new CancellationTokenSource();
+        _lifetime = lifetime.Token;
+        Unloaded += OnUnloaded;
+        void OnUnloaded(object? sender, EventArgs args)
+        {
+            Unloaded -= OnUnloaded;
+            lifetime.Cancel();
+            lifetime.Dispose();
+        }
     }
 
     private void AuthPage_OnLoaded(object? sender, EventArgs e)
@@ -31,12 +43,26 @@ public partial class AuthPage : BaseContentPage
         {
             BiometricButton.IsVisible = await _viewModel!.Initialize();
 
-            // If the automatic biometric prompt fails, leave the keypad available.
-            if (BiometricButton.IsVisible && await _viewModel.ProcessButton(BiometricButton.AutomationId) == 1)
-                AuthPassed.Invoke(this, EventArgs.Empty);
+            if (BiometricButton.IsVisible && IsLoaded)
+                await AskBiometricsAsync(automatic: true);
         });
     }
- 
+
+    private async Task AskBiometricsAsync(bool automatic)
+    {
+        var result = await _viewModel!.AuthenticateAsync(_lifetime);
+        if (_lifetime.IsCancellationRequested)
+            return;
+
+        if (result == BiometricResult.Success)
+            AuthPassed.Invoke(this, EventArgs.Empty);
+        else if (!automatic && result == BiometricResult.Failed)
+            await DisplayAlertAsync(
+                AppResources.Auth_InvalidBiometricAlert_Title,
+                AppResources.Auth_InvalidBiometricAlert_Description,
+                AppResources.Auth_InvalidBiometricAlert_Ok);
+    }
+
     internal AuthPage(Action<string> setPin, string title)
     {
         InitializeComponent();
@@ -182,6 +208,10 @@ public partial class AuthPage : BaseContentPage
 
     public event EventHandler<EventArgs> AuthPassed = null!;
 
+    // Back must not dismiss the lock screen and expose the page underneath.
+    protected override bool OnBackButtonPressed() =>
+        (_viewModel != null && Navigation.ModalStack.Contains(this)) || base.OnBackButtonPressed();
+
     private void AuthKey_OnClicked(object? sender, EventArgs e)
     {
         ProcessAction(async () =>
@@ -200,27 +230,24 @@ public partial class AuthPage : BaseContentPage
                 return;
             }
 
-            var result = await _viewModel.ProcessButton(name);
+            if (button == BiometricButton)
+            {
+                await AskBiometricsAsync(automatic: false);
+                return;
+            }
 
+            var result = _viewModel.ProcessPin(name);
             ShowDigits();
 
             switch (result)
             {
-                case -2:
-                    await DisplayAlert(
-                        AppResources.Auth_InvalidBiometricAlert_Title,
-                        AppResources.Auth_InvalidBiometricAlert_Description,
-                        AppResources.Auth_InvalidBiometricAlert_Ok);
-                    break;
-                case -1:
-                    return;
-                case 0:
-                    await DisplayAlert(
+                case PinResult.Invalid:
+                    await DisplayAlertAsync(
                         AppResources.Auth_InvalidPasswordAlert_Title,
                         AppResources.Auth_InvalidPasswordAlert_Description,
                         AppResources.Auth_InvalidPasswordAlert_Ok);
                     break;
-                case 1:
+                case PinResult.Success:
                     AuthPassed.Invoke(this, EventArgs.Empty);
                     break;
             }

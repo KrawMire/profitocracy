@@ -15,7 +15,7 @@ public class EditProfilePageViewModel : BaseNotifyObject
 {
     private Guid? _profileId;
     private string _name = "";
-    private string _initialBalance = "0";
+    private string _initialBalance = "";
     private Currency _currency;
     private bool _isCurrent;
     private bool _isEditing;
@@ -115,7 +115,11 @@ public class EditProfilePageViewModel : BaseNotifyObject
 
     public async Task CreateProfile()
     {
-        if (!NumberUtils.TryParseDecimal(_initialBalance, out var numValue))
+        var numValue = 0m;
+
+        // A blank balance defaults to zero, matching the placeholder.
+        if (!string.IsNullOrWhiteSpace(_initialBalance)
+            && !NumberUtils.TryParseDecimal(_initialBalance, out numValue))
         {
             throw new InvalidCastException(AppResources.CommonError_BalanceNumber);
         }

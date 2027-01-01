@@ -7,8 +7,7 @@
        xmlns:transactionpages="clr-namespace:Profitocracy.Mobile.Views.Transactions.Pages"
        xmlns:overviewpages="clr-namespace:Profitocracy.Mobile.Views.Overview.Pages"
        xmlns:settingspages="clr-namespace:Profitocracy.Mobile.Views.Settings.Pages"
-       x:Class="Profitocracy.Mobile.AppShell"
-       Loaded="AppShell_OnLoaded">
+       x:Class="Profitocracy.Mobile.AppShell">
     <TabBar>
         <Tab Title="{x:Static resx:AppResources.Pages_Home}" Icon="home.png">
             <ShellContent Route="HomePage"

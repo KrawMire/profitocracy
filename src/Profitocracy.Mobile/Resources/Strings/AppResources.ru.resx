@@ -832,16 +832,13 @@
       <value>Биометрия (FaceID, Отпечаток пальца)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Давайте используем биометрию для вашей аутентификации</value>
+      <value>Подтвердите личность</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Ввести PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Использование биометрии для аутентификации</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Аутентификация</value>
+      <value>Требуется аутентификация</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Пароль недействителен</value>
@@ -1394,5 +1391,26 @@
   </data>
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Сумма</value>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Восстановить из резервной копии</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>Резервная копия повреждена или не содержит профилей</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Как это работает</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Нажмите «+», чтобы записать расход или доход. Можно настроить повтор операции по расписанию или выбрать другую валюту.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Дневной бюджет показывает, сколько можно потратить сегодня. Если потратите меньше, приложение распределит разницу по дням до конца месяца.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Где хранятся ваши данные</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Понятно</value>
   </data>
 </root>

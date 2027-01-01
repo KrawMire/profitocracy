@@ -386,9 +386,8 @@
                                         <Grid Padding="16,14" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto"
                                               ColumnSpacing="12">
                                             <Border Grid.RowSpan="2" Style="{StaticResource IconTile}">
-                                                <controls:IconView Data="{Binding IconData}" Size="24"
-                                                                   HorizontalOptions="Center" VerticalOptions="Center"
-                                                                   Color="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource DarkInk}}"/>
+                                                <controls:IconView Data="{Binding IconData}"
+                                                                   Style="{StaticResource CategoryIcon}"/>
                                             </Border>
                                             <Grid Grid.Column="1" ColumnDefinitions="*,auto"
                                                   ColumnSpacing="8">

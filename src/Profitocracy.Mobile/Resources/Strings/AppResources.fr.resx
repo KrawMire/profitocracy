@@ -832,16 +832,13 @@
       <value>Biométrie (FaceID, Empreinte digitale)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Utilisons la biométrie pour vous authentifier</value>
+      <value>Confirmez votre identité</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Utiliser le PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Utiliser la biométrie pour l'authentification</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Authentification</value>
+      <value>Authentification requise</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Le mot de passe est invalide</value>
@@ -1394,5 +1391,26 @@
   </data>
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Montant</value>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restaurer depuis une sauvegarde</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>La sauvegarde est endommagée ou ne contient aucun profil</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Comment ça marche</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Touchez + pour saisir une dépense ou un revenu. Vous pouvez choisir la fréquence de l’opération ou utiliser une autre devise.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Votre budget quotidien indique combien vous pouvez dépenser aujourd’hui. L’application répartit la somme non dépensée sur les jours restants du mois.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Où sont stockées vos données</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Compris</value>
   </data>
 </root>

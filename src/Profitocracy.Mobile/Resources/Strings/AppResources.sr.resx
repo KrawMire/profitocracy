@@ -832,16 +832,13 @@
       <value>Биометрија (FaceID, Отисак прста)</value>
   </data>
   <data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Хајде да користимо биометрију да вас аутентификујемо</value>
+      <value>Потврдите идентитет</value>
   </data>
   <data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Унесите PIN</value>
-  </data>
-  <data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Коришћење биометрије за аутентификацију</value>
+      <value>PIN</value>
   </data>
   <data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Аутентификација</value>
+      <value>Потребна је аутентификација</value>
   </data>
   <data name="Auth_InvalidPasswordAlert_Description" xml:space="preserve">
       <value>Лозинка није валидна</value>
@@ -1394,5 +1391,26 @@
   </data>
   <data name="NewTransaction_Amount" xml:space="preserve">
     <value>Износ</value>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Врати из резервне копије</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>Резервна копија је оштећена или не садржи профиле</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>Како ово ради</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Додирните + да унесете расход или приход. Можете да подесите колико често се трансакција понавља или да изаберете другу валуту.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Дневни буџет показује колико можете да потрошите данас. Ако потрошите мање, апликација распоређује разлику на преостале дане у месецу.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Где се чувају ваши подаци</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Разумем</value>
   </data>
 </root>

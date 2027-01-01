@@ -31,6 +31,10 @@
         <RuntimeIdentifier>iossimulator-arm64</RuntimeIdentifier>
     </PropertyGroup>
 
+    <ItemGroup Condition="$(TargetFramework.Contains('-ios'))">
+        <BundleResource Include="Platforms/iOS/PrivacyInfo.xcprivacy" LogicalName="PrivacyInfo.xcprivacy" />
+    </ItemGroup>
+
     <ItemGroup>
         <ProjectReference Include="..\Profitocracy.Core\Profitocracy.Core.csproj" />
         <ProjectReference Include="..\Profitocracy.Infrastructure\Profitocracy.Infrastructure.csproj" />
@@ -46,7 +50,7 @@
         <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
         <PackageReference Include="Plugin.Maui.AppRating" Version="1.2.1" />
         <PackageReference Include="Plugin.LocalNotification" Version="12.0.2" />
-        <PackageReference Include="Plugin.Maui.Biometric" Version="0.0.7" />
+        <PackageReference Include="Xamarin.AndroidX.Biometric" Version="1.1.0.33" Condition="$(TargetFramework.Contains('-android'))" />
 
         <!-- Development dependencies -->
         <PackageReference Condition="'$(Configuration)' != 'Release'" Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />

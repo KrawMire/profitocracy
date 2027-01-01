@@ -480,13 +480,11 @@
   </data><data name="AuthSettings_BiometricNotSupported" xml:space="preserve">
       <value>Biometric is not supported on your device</value>
   </data><data name="Auth_Biometric_Title" xml:space="preserve">
-      <value>Authentication</value>
+      <value>Authentication required</value>
   </data><data name="Auth_Biometric_Description" xml:space="preserve">
-      <value>Let's use biometric to authenticate you</value>
+      <value>Confirm your identity</value>
   </data><data name="Auth_Biometric_NegativeText" xml:space="preserve">
-      <value>Use PIN</value>
-  </data><data name="Auth_Biometric_Subtitle" xml:space="preserve">
-      <value>Using biometric for authentication</value>
+      <value>PIN</value>
   </data><data name="Auth_InvalidBiometricAlert_Description" xml:space="preserve">
       <value>Biometric authentication failed</value>
   </data><data name="Auth_InvalidBiometricAlert_Title" xml:space="preserve">
@@ -855,4 +853,26 @@
     <value>Bars above twice the allowance are cut short.</value>
   </data><data name="NewTransaction_Amount" xml:space="preserve">
     <value>Amount</value>
-  </data></root>
+  </data>
+  <data name="EditProfile_RestoreFromBackup" xml:space="preserve">
+    <value>Restore from a backup</value>
+  </data>
+  <data name="CommonError_InvalidBackup" xml:space="preserve">
+    <value>The backup is damaged or has no profiles</value>
+  </data>
+  <data name="Tour_Title" xml:space="preserve">
+    <value>How it works</value>
+  </data>
+  <data name="Tour_AddText" xml:space="preserve">
+    <value>Tap + to record income or an expense. You can set a repeat schedule or choose a different currency.</value>
+  </data>
+  <data name="Tour_TodayText" xml:space="preserve">
+    <value>Your daily budget shows how much you can spend today. The app splits any money left over among the remaining days of the month.</value>
+  </data>
+  <data name="Tour_PrivacyTitle" xml:space="preserve">
+    <value>Where your data is stored</value>
+  </data>
+  <data name="Tour_Done" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+</root>

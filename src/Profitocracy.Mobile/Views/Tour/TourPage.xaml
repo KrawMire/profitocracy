@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<abstractions:BaseContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                              xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+                              xmlns:resx="clr-namespace:Profitocracy.Mobile.Resources.Strings"
+                              xmlns:abstractions="clr-namespace:Profitocracy.Mobile.Abstractions"
+                              xmlns:controls="clr-namespace:Profitocracy.Mobile.Views.Shared.Controls"
+                              xmlns:tour="clr-namespace:Profitocracy.Mobile.Views.Tour"
+                              x:Class="Profitocracy.Mobile.Views.Tour.TourPage"
+                              ios:Page.ModalPresentationStyle="FullScreen"
+                              Padding="16">
+    <Grid RowDefinitions="auto,*,auto,auto">
+        <controls:ModalHeaderView Title="{x:Static resx:AppResources.Tour_Title}"
+                                  CloseClicked="Close_OnClicked"/>
+
+        <CarouselView x:Name="Slides"
+                      Grid.Row="1"
+                      Loop="False"
+                      HorizontalScrollBarVisibility="Never"
+                      IndicatorView="Indicator"
+                      PositionChanged="Slides_OnPositionChanged">
+            <CarouselView.ItemTemplate>
+                <DataTemplate x:DataType="tour:TourSlide">
+                    <!-- Allow scrolling when larger text won’t fit on screen. -->
+                    <ScrollView>
+                        <VerticalStackLayout VerticalOptions="Center"
+                                             Padding="16,0"
+                                             Spacing="16">
+                            <controls:IconView Data="{Binding Icon}"
+                                               Size="72"
+                                               HorizontalOptions="Center"
+                                               Color="{AppThemeBinding Light={StaticResource NoteGreen}, Dark={StaticResource Chartreuse}}"/>
+                            <Label Style="{StaticResource TextTitleL}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="{Binding Title}"/>
+                            <Label Style="{StaticResource TextBodySoft}"
+                                   HorizontalTextAlignment="Center"
+                                   Text="{Binding Text}"/>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
+
+        <IndicatorView x:Name="Indicator"
+                       Grid.Row="2"
+                       Margin="0,16"
+                       HorizontalOptions="Center"/>
+
+        <!-- Keep the button above the system navigation bar. -->
+        <Button x:Name="Next"
+                Grid.Row="3"
+                Margin="0,0,0,32"
+                Text="{x:Static resx:AppResources.AuthSettings_Next}"
+                Clicked="Next_OnClicked"/>
+    </Grid>
+</abstractions:BaseContentPage>

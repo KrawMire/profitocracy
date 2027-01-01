@@ -15,6 +15,9 @@ internal static class AndroidHandlers
     {
         handlers.AddHandler<Shell, Renderers.AppShellRenderer>();
         MaterialPickers.Configure();
+        // With Android's default font padding, Schibsted Grotesk sits too low in labels.
+        LabelHandler.Mapper.AppendToMapping("IncludeFontPadding", (handler, _) =>
+            handler.PlatformView.SetIncludeFontPadding(false));
         EntryHandler.Mapper.AppendToMapping(nameof(IEntry.Keyboard), (handler, view) =>
         {
             if (view is not Entry { StyleClass: { } classes })
